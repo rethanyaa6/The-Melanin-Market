@@ -213,9 +213,10 @@
   .f18 .fp18{position:absolute;left:232px;width:80px;text-align:right;font-weight:600;line-height:16px;color:#c39ac2;white-space:nowrap;transition:top .7s ease,opacity .5s,font-size .6s ease}
   .f18 .nt18.n19,.f18 .nt18.n20{left:1471px;top:369px;width:180px;height:149px;padding:0 26px;white-space:normal;display:flex;align-items:center;justify-content:center}
   .s22{position:relative;width:100%;overflow:hidden;display:flex;justify-content:center}
-  .f22{position:relative;width:1878px;height:1433px;flex:none}
-  .f22 .m22{position:absolute;left:120px;top:0;width:1638px;height:860px;border-radius:34px 34px 0 0;background:#260125;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 18%,rgba(0,0,0,.55) 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 18%,rgba(0,0,0,.55) 55%,transparent 100%)}
+  .f22{position:relative;width:calc(1878px + 2*var(--ex,0px));height:1433px;flex:none}
+  .f22 .m22{position:absolute;left:104px;right:104px;top:0;height:860px;border-radius:34px 34px 0 0;background:#260125;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 18%,rgba(0,0,0,.55) 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 18%,rgba(0,0,0,.55) 55%,transparent 100%)}
   .f22 .q22{position:absolute;width:96px;height:84px;border-radius:6px;background:#280c26;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 330px,transparent 560px);mask-image:linear-gradient(180deg,#000 0,#000 330px,transparent 560px)}
+  .f22 .a22,.f22 .b22,.f22 .c22{translate:var(--ex,0px) 0}
   .f22 .a22{position:absolute;left:535px;top:366px;width:808px;font-weight:500;font-size:24px;line-height:35px;color:#f7cef6}
   .f22 .b22{position:absolute;left:535px;top:506px;width:808px;font-weight:700;font-size:35px;line-height:41.5px;color:#f7cef6}
   .f22 .c22{position:absolute;left:0;top:960px;width:1878px;text-align:center;font-weight:700;font-size:72px;line-height:84px;color:#f7cef6}
@@ -1616,7 +1617,7 @@ function Story22(){
       <div className="f22" style={{zoom:z}}>
         <div className="m22"/>
         {sq.map(i=><div key={'l'+i} className="q22" style={{left:0,top:i*123}}/>)}
-        {sq.map(i=><div key={'r'+i} className="q22" style={{left:1782,top:i*123}}/>)}
+        {sq.map(i=><div key={'r'+i} className="q22" style={{right:0,top:i*123}}/>)}
         <div className="a22" data-rv="1"><RvWords text={A} p={pr[0]}/></div>
         <div className="b22" data-rv="2"><RvWords text={B} p={pr[1]} from={bi}/></div>
         <div className="c22" data-rv="3"><RvWords text={"Every shade deserves"} p={pr[2]}/><br/><RvWords text={"its story."} p={clamp(pr[2]*1.6-.5)}/></div>
