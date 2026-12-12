@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Melanin Market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500;600;700;800&family=Londrina+Solid&family=Rokkitt:wght@800&family=IBM+Plex+Sans+Condensed:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#3d1d3c; --ink:#f7cef6; --hi:#f6f65f; --title:#fddcfc; --mag:#ee50ea; --line:#d57af4; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink);font-family:'Darker Grotesque',system-ui,sans-serif;overflow-x:clip}
+  #root{width:100%}
+  html,body{background-image:radial-gradient(ellipse 70% 60% at 20% 10%,rgba(90,30,80,.12),transparent 70%),radial-gradient(ellipse 65% 60% at 85% 92%,rgba(10,0,14,.45),transparent 70%);background-attachment:fixed}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;opacity:.6;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='320' height='320' filter='url(%23n)'/></svg>")}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:998;opacity:.14;mix-blend-mode:soft-light;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='700'><filter id='m' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='4' seed='7' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='700' height='700' filter='url(%23m)'/></svg>")}
+
+  /* ---------- STORY 1 (aspect-locked to the 1765x868 Figma frame) ---------- */
+  .s1{position:relative;margin-bottom:45vh;height:calc(49.18vw + 84px);min-height:100vh;overflow:hidden}
+  .stage1{position:absolute;left:0;top:max(0px,calc((100vh - 49.18vw - 84px)/2));width:100%;height:49.18vw}
+  .pill{position:absolute;width:3.3%;aspect-ratio:200/160;
+        animation:float var(--d,7s) ease-in-out var(--dl,0s) infinite alternate;will-change:transform}
+  .pill svg,.face svg{display:block;width:100%;height:100%}
+  @keyframes float{
+    0%{transform:translate3d(0,0,0) rotate(-3deg)}
+    50%{transform:translate3d(var(--dx,10px),var(--dy,-22px),0) rotate(2deg)}
+    100%{transform:translate3d(calc(var(--dx,10px)*-1),var(--dy2,16px),0) rotate(-2deg)}
+  }
+  .title{position:absolute;left:23.34%;width:51.22%;top:38%;text-align:center;white-space:nowrap;font-family:'Londrina Solid',Impact,sans-serif;font-weight:400;font-size:6.426vw;letter-spacing:.04em;line-height:1.1;color:var(--hi);-webkit-text-stroke:.014em #ee50ea;paint-order:stroke fill;text-shadow:0.0062em 0.0062em 0 #ee50ea,0.0124em 0.0124em 0 #ee50ea,0.0186em 0.0186em 0 #ee50ea,0.0248em 0.0248em 0 #ee50ea,0.0310em 0.0310em 0 #ee50ea,0.0372em 0.0372em 0 #ee50ea,0.0434em 0.0434em 0 #ee50ea,0.0496em 0.0496em 0 #ee50ea,0.0558em 0.0558em 0 #ee50ea,0.0620em 0.0620em 0 #ee50ea}
+  .sub{position:absolute;left:35.18%;width:27.82%;top:54.5%;text-align:center;font-weight:500;font-size:2.277vw;line-height:1.005;color:var(--ink)}
+  .by{position:absolute;left:0;width:100%;top:86%;display:flex;align-items:center;justify-content:center;gap:.8vw;
+      font-weight:500;font-size:1.25vw;line-height:1;white-space:nowrap}
+  .by i{display:block;width:8.9vw;height:1px;background:var(--line)}
+  .cue{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;
+       font-weight:800;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--hi);cursor:pointer;background:none;border:0;font-family:inherit}
+  .cue .mouse{width:16px;height:26px;border:2px solid var(--hi);border-radius:12px;position:relative}
+  .cue .mouse::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--hi);animation:wheel 1.6s ease-in-out infinite}
+  .cue .chev{width:10px;height:10px;border-right:2px solid var(--hi);border-bottom:2px solid var(--hi);transform:rotate(45deg);animation:chev 1.6s ease-in-out infinite}
+  @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+  @keyframes chev{0%,100%{opacity:.25;transform:translateY(-3px) rotate(45deg)}50%{opacity:1;transform:translateY(3px) rotate(45deg)}}
+
+  /* ---------- STORY 2 -> 2a ---------- */
+  .s2{position:relative;height:520vh;margin-bottom:45vh}
+  .sticky{position:absolute;left:0;right:0;top:0;height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .scale{position:relative;width:716px;height:664px;flex:none;transform-origin:center center}
+  .cell{position:absolute;width:39.7px;height:31px;perspective:300px}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+  .face.back{transform:rotateX(180deg)}
+  .cell .in{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+  .txt{position:absolute;left:151px;top:272px;width:429px;height:120px;display:flex;align-items:center;justify-content:center;text-align:center;
+       font-weight:500;font-size:24px;line-height:29px;color:var(--ink);pointer-events:none}
+  .txt b{font-weight:800;color:var(--hi)}
+  .txt span{position:absolute;left:0;right:0}
+  .hint{position:absolute;left:0;right:0;bottom:3vh;text-align:center;font-weight:800;font-size:14px;letter-spacing:.26em;text-transform:uppercase;color:var(--hi);transition:opacity .4s}
+
+  /* ---------- STORY 3 / 4 quiz ---------- */
+  .qs{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:12vh 0;margin-bottom:10vh}
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+  .qframe{width:690px;text-align:center;color:var(--ink);font-weight:500;font-size:24px;line-height:29px}
+  .qframe b{font-weight:800;color:var(--hi)}
+  .qframe .intro{width:462px;margin:0 auto 128px}
+  .qframe .qn{font-weight:800;font-size:50px;line-height:65px}
+  .qframe .qt{width:429px;margin:0 auto 54px}
+  .qframe .qt.wide{width:420px}
+  .qframe .qt strong{font-weight:800}
+  .swrow{display:flex;justify-content:space-between;align-items:flex-start;width:690px}
+  .sw{display:flex;flex-direction:column;align-items:center;gap:18px;width:57px;background:none;border:0;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .sw .chip{width:57px;height:44px;transition:transform .25s ease,filter .25s ease;filter:drop-shadow(0 0 0 transparent)}
+  .sw:hover .chip{transform:translateY(-6px) scale(1.12)}
+  .sw .num{font-family:'Londrina Solid',sans-serif;font-size:27px;line-height:32px;color:var(--ink)}
+  .sw.picked .chip{transform:translateY(-6px) scale(1.18);filter:drop-shadow(0 0 7px var(--hi))}
+  .sw.picked .num{color:var(--hi)}
+  .sw.locked{cursor:default}
+  .sw.locked:not(.picked):not(.ans){opacity:.45}
+  .sw.locked:hover .chip{transform:none}
+  .sw.locked.picked:hover .chip{transform:translateY(-6px) scale(1.18)}
+  .tap{margin-top:30px;font-weight:800;font-size:14px;letter-spacing:.26em;text-transform:uppercase;color:var(--hi);opacity:.9;animation:chev 1.6s ease-in-out infinite}
+  .ans-box{width:429px;margin:56px auto 0;min-height:110px;opacity:0;transform:translateY(24px);transition:opacity .8s ease .15s,transform .8s ease .15s}
+  .ans-box.show{opacity:1;transform:none}
+  .ans-box .a{font-weight:800;font-size:24px;line-height:29px;color:var(--hi)}
+  .ans-box .chip{width:55px;height:44px;margin:22px auto 0}
+
+  /* ---------- STORY 5 -> 5a ---------- */
+  .s5{position:relative;height:420vh;margin-bottom:30vh}
+  .s5 .pin{position:absolute;left:0;right:0;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+  .f5{position:relative;width:608px;height:346px;color:var(--ink);font-size:27px;line-height:33px;font-weight:500;text-align:center}
+  .f5 .top,.f5 .bot{position:absolute;left:0;width:608px;will-change:transform,opacity,filter}
+  .f5 .top{top:0}.f5 .bot{top:289px}
+  .f5 .w.y{font-weight:700;color:var(--hi)}
+  .q5{position:absolute;left:161px;top:106px;width:286px;font-weight:600;font-size:27px;line-height:33px;color:var(--ink)}
+  .f5 .w{display:inline-block;opacity:0;margin-right:.26em;will-change:transform,opacity}
+  .q5 .w.y{font-weight:800;color:var(--hi)}
+  /* ---------- STORY 6 ---------- */
+  .s6{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;padding-bottom:0}
+  .reveal.slow{transform:translateY(70px) scale(.97);transition:opacity 3s ease,transform 3s ease}
+  .reveal.slow.in{transform:none}
+
+  /* ---------- STORY 7 -> 8 ---------- */
+  .s7{position:relative;height:1300vh;margin-bottom:var(--gap,20px)}
+  .s7 .pin{position:absolute;left:0;right:0;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+  .f7{position:relative;width:calc(1878px + 2*var(--ex,0px));height:var(--fh,966px);background:transparent;flex:none;overflow:hidden}
+  .f7>*:not(.strip):not(.main){translate:var(--ex,0px) var(--dy,0px)}
+  .f7 .strip{position:absolute;width:96px;height:84px;background:#280c26;border-radius:6px}
+  .f7 .main{position:absolute;left:104px;right:104px;top:0;height:var(--fh,966px);background:#260125;border-radius:34px}
+  .f7 .l7{position:absolute;inset:0;will-change:opacity,transform}
+  .f7 .box{position:absolute;left:486px;top:130px;width:908px;height:368px;border:1.5px solid #e6c3e5;border-radius:13px}
+  .f7 .ttl{position:absolute;left:0;width:1878px;top:150px;text-align:center;font-family:'Londrina Solid',sans-serif;font-size:44px;line-height:56px;color:var(--ink);letter-spacing:.02em}
+  .f7 .body{position:absolute;left:532px;top:244px;width:816px;text-align:center;font-weight:600;font-size:23px;line-height:29px;color:#c39ac2}
+  .f7 .body b{font-weight:800;color:#f3dff2}
+  .f7 .body a{color:#c39ac2;text-decoration:underline}
+  .f7 .sw7{position:absolute;top:653px;width:93px;text-align:center}
+  .f7 .sw7 .c{width:93px;height:74px}
+  .f7 .sw7 .n{margin-top:16px;font-family:'Londrina Solid',sans-serif;font-size:29px;line-height:35px;color:var(--ink)}
+  .f7 .grid8{position:absolute;left:406px;top:76px;width:790px;height:758px}
+  .f7 .pw{position:absolute;width:44px;height:34.5px;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;will-change:transform,opacity}
+  .f7.live .pw{pointer-events:auto}
+  .f7 .pi{width:40px;height:32px;transition:transform .18s ease;cursor:pointer}
+  .f7 .pw:hover{z-index:5}
+  .f7 .pw:hover .pi{transform:scale(1.7)}
+  .f7 .note{position:absolute;left:1426px;top:359px;width:256px;height:186px;border:1.5px solid #cf9ece;border-radius:30px;background:#21081f;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 26px;
+    font-weight:600;font-size:18px;line-height:24px;color:#c39ac2;opacity:0}
+  .f7 .note b{font-weight:800;color:var(--hi)}
+
+  .f7 .note9{position:absolute;left:1452px;top:337px;width:206px;height:239px;border:1.5px solid #f7cef6;border-radius:25px;background:#21081f;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 22px;
+    font-weight:600;font-size:18px;line-height:23px;color:#c39ac2;opacity:0;will-change:transform,opacity}
+  .f7 .note9.n10{top:338px;height:176px}
+  .f7 .tgl{position:absolute;left:126px;top:44px;display:flex;align-items:center;gap:14px;font-weight:600;font-size:18.4px;line-height:24px;color:var(--hi);opacity:0;pointer-events:none;white-space:nowrap;z-index:6}
+  .f7 .tgl.show{pointer-events:auto}
+  .f7 .tgl .sw{width:32px;height:12px;border:1.5px solid #f7cef6;background:#260125;position:relative;box-sizing:border-box;cursor:pointer;padding:0;display:block}
+  .f7 .tgl .sw i{position:absolute;top:0;bottom:0;right:0;width:50%;background:#f7cef6;transition:transform .3s ease}
+  .f7 .tgl.on .sw i{transform:translateX(-100%)}
+  .f7 .tgl span{cursor:pointer}
+  .f7 .lanes{position:absolute;left:0;top:0;width:1878px;height:966px;opacity:0;pointer-events:none}
+  .f7 .lanes .ln{position:absolute;left:120px;width:1638px;height:1.5px;background:#3f1e3e}
+  .f7 .lanes .lb{position:absolute;left:142px;font-weight:700;font-size:22px;line-height:26px;color:var(--hi)}
+  .f7 .note9 b{font-weight:600;color:var(--hi)}
+  .f7 .axis{position:absolute;left:120px;top:854px;width:1638px;height:1.5px;background:#3f1e3e;opacity:0}
+  .f7 .cn7,.f13 .cn13{position:absolute;width:40px;margin-left:-20px;text-align:center;font-weight:700;font-size:15px;line-height:18px;color:#f7cef6;pointer-events:none}
+  .f7 .cn7{opacity:0}
+  .f13 .cn13.an{animation:shin .5s .9s both}
+  .f7 .note,.f7 .note9,.f13 .nt13,.f18 .nt18{scale:1.18}
+  .f7 .xl{position:absolute;top:866px;width:60px;margin-left:-30px;text-align:center;font-weight:600;font-size:18px;line-height:24px;color:var(--hi);opacity:0}
+  .tip{position:fixed;z-index:1000;pointer-events:none;min-width:190px;max-width:260px;padding:12px 15px;border-radius:12px;background:#21081f;border:1.5px solid #cf9ece;color:var(--ink);
+    font-size:17px;line-height:21px;font-weight:500;opacity:0;transition:opacity .12s;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  .tip.on{opacity:1}
+  .tip .nm{font-weight:800;font-size:20px;color:var(--hi);line-height:23px}
+  .tip .nm.u{font-weight:600;font-size:16px;color:#c39ac2;font-style:italic}
+  .tip .r{margin-top:6px}.tip .r span{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#a77aa6;font-weight:800}
+  .tip .mt{margin-top:7px;font-size:14px;color:#a77aa6}
+  .s11{position:relative;margin:var(--gap,20px) 0}
+  .s11 .pin{position:absolute;left:0;right:0;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+  .f11 .q11{position:absolute;left:260px;width:1358px;top:190px;text-align:center;font-weight:500;font-size:30px;line-height:44px;color:#c39ac2}
+  .f11 .q11 b{font-weight:600;color:var(--hi)}
+  .f11 .sent{position:absolute;left:300px;width:1278px;top:390px;text-align:center;font-weight:600;font-size:22px;line-height:56px;color:var(--ink)}
+  .f11 select{appearance:none;-webkit-appearance:none;font-family:inherit;font-weight:700;font-size:inherit;color:var(--hi);background:#21081f;border:1.5px solid #f7cef6;border-radius:14px;padding:0 32px 0 12px;margin:0 5px;font-size:20px;cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,#f6f65f 50%),linear-gradient(135deg,#f6f65f 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+  .f11 select:focus{outline:2px solid var(--mag)}
+  .f11 select option{background:#21081f;color:#f7cef6;font-size:16px}
+  .f11 .hint{position:absolute;left:120px;width:1638px;top:700px;text-align:center;font-weight:600;font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:var(--hi);opacity:.8}
+  .s12{min-height:100vh;display:flex;align-items:center;justify-content:center;margin:6vh 0}
+  .f12 .t12{position:absolute;left:120px;width:1638px;top:196px;text-align:center;font-weight:500;font-size:25px;line-height:32px;color:#c39ac2}
+  .f12 .pct{position:absolute;left:120px;width:1638px;top:232px;text-align:center;font-family:'Rokkitt','Londrina Solid',serif;font-weight:800;font-size:112px;line-height:130px;color:var(--hi)}
+  .f12 .m12{position:absolute;left:120px;width:1638px;top:380px;text-align:center;font-weight:600;font-size:18px;line-height:24px;color:#c39ac2;opacity:.85}
+  .f12 .p12{position:absolute;width:38px;height:30px;display:flex;align-items:center;justify-content:center;}
+  .f12.in .p12{opacity:var(--o);transform:none}
+  .f12 .p12 .pi{width:34px;height:27px}
+  .f12 .p12.you .pi{outline:1.5px dotted #f7cef6;outline-offset:3px}
+  .f12 .you12{position:absolute;font-weight:600;font-size:20px;line-height:26px;color:var(--ink);background:#260125;padding:0 4px;}
+  .f12.in .you12{opacity:1}
+  .f12 .ax12{position:absolute;left:120px;top:854px;width:1638px;height:1.5px;background:#3f1e3e}
+  .f12 .xl12{position:absolute;top:868px;width:60px;margin-left:-30px;text-align:center;font-weight:600;font-size:18px;line-height:24px;color:var(--hi)}
+  .s13{position:relative;height:800vh;margin:var(--gap,20px) 0 0}
+  .s13 .pin{position:absolute;left:0;right:0;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+  .f13 .band{position:absolute;top:0;width:153px;height:847px;transition:background .5s}
+  .f13 .xl13{position:absolute;top:865px;width:60px;margin-left:-30px;text-align:center;font-weight:600;font-size:18px;line-height:24px;color:var(--hi)}
+  .f13 .ax13{position:absolute;left:120px;top:847px;width:1638px;height:1.5px;background:#3f1e3e}
+  .f13 .p13{position:absolute;width:32px;height:26px;display:flex;align-items:center;justify-content:center;transition:left .9s ease,top .9s ease}
+  .f13 .p13 .pi{width:32px;height:25.6px;animation:fl13 var(--d,5s) ease-in-out var(--dl,0s) infinite alternate;transition:transform .18s ease;cursor:pointer}
+  .f13 .p13 .sc{transition:transform .9s ease}
+  .f13 .p13:hover{z-index:5}
+  .f13 .p13:hover .pi{transform:scale(1.7);animation-play-state:paused}
+  @keyframes fl13{from{transform:translate(0,0)}to{transform:translate(var(--fx,6px),var(--fy,-8px))}}
+  .f13 .cn13{position:absolute;width:80px;margin-left:-40px;text-align:center;font-weight:800;font-size:20px;line-height:24px;color:var(--hi);transition:opacity .4s;pointer-events:none}
+  .f13 .tl13{position:absolute;right:140px;top:58px;font-weight:600;font-size:18.4px;line-height:24px;color:var(--hi)}
+  .f13 .lane13{position:absolute;left:120px;width:1638px;height:1.5px;background:#3f1e3e;transition:opacity .5s}
+  .f13 .lb13{position:absolute;left:132px;font-weight:700;font-size:16px;line-height:20px;color:var(--hi);transition:opacity .5s;pointer-events:none}
+  .f13 .lb13 i{font-style:normal;color:#c39ac2;font-weight:600;margin-left:8px}
+  .f13 .avg{position:absolute;width:153px;background:rgba(238,80,234,.22);transition:opacity .5s;pointer-events:none}
+  .f13 .nt13{position:absolute;left:1484px;top:402px;width:206px;height:176px;border:1.5px solid #f7cef6;border-radius:25px;background:#21081f;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 15px;font-weight:600;font-size:18.4px;line-height:24px;color:#c39ac2}
+  .f13 .nt13.n15{left:1474px;top:395px;width:206px;height:131px}
+  .f13 .nt13.n16{left:1473px;top:414px;width:206px;height:125px}
+  .f13 .nt13.n17{left:1475px;top:421px}
+  .f13 .nt13 b{font-weight:600;color:var(--hi);font-size:26px;line-height:34px}
+  .s18{position:relative;height:800vh;margin:var(--gap,20px) 0 0}
+  .s18 .pin{position:absolute;left:0;right:0;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+  .f18 .xl18{position:absolute;top:853px;width:60px;margin-left:-30px;text-align:center;font-weight:600;font-size:18.4px;line-height:24px;color:var(--hi)}
+  .f18 .ax18{position:absolute;left:120px;top:846px;width:1638px;height:1.5px;background:#3f1e3e}
+  .f18 .gl18{position:absolute;top:150px;width:.5px;height:696px;background:#4a2349}
+  .f18 .pl18{transition:top .6s ease,opacity .4s;position:absolute;left:138px;width:96px;white-space:nowrap;font-weight:600;font-size:17px;line-height:24px;color:var(--hi)}
+  .f18 .il18{position:absolute;left:236px;width:84px;text-align:right;font-weight:600;font-size:9px;line-height:10.6px;color:#c39ac2;transition:opacity .4s,top .6s ease}
+  .f18 .hit{position:absolute;cursor:pointer;transition:top .6s ease,height .6s ease,opacity .5s ease}
+  .f18 .rg{position:absolute;top:50%;margin-top:-.25px;height:.5px;background:rgba(247,206,246,.4);transition:background .15s}
+  .f18 .hit:hover .rg{background:#f6f65f;height:1px;margin-top:-.5px}
+  .f18 .pm{position:absolute;top:50%;width:17px;height:13.6px;transform:translate(-50%,-50%) scale(var(--ps,1));transition:transform .5s}
+  .f18 .hit:hover .pm{transform:translate(-50%,-50%) scale(calc(var(--ps,1)*1.6));z-index:6;transition:transform .15s}
+  .f18 .hit.all .pm{width:30px;height:24px}
+  .f18 .nt18{position:absolute;left:1463px;top:388px;width:206px;height:125px;box-sizing:border-box;border:1px solid #f7cef6;border-radius:25px;background:#21081f;padding:22px 0 0;text-align:center;white-space:nowrap;font-weight:600;font-size:18.4px;line-height:24px;color:#c39ac2}
+  .f18 .fl18{position:absolute;left:120px;width:112px;text-align:right;font-weight:600;line-height:28px;white-space:nowrap;transition:top .7s ease,opacity .5s,font-size .6s ease,color .4s}
+  .f18 .fp18{position:absolute;left:232px;width:80px;text-align:right;font-weight:600;line-height:16px;color:#c39ac2;white-space:nowrap;transition:top .7s ease,opacity .5s,font-size .6s ease}
+  .f18 .nt18.n19,.f18 .nt18.n20{left:1471px;top:369px;width:180px;height:149px;padding:0 26px;white-space:normal;display:flex;align-items:center;justify-content:center}
+  .s22{position:relative;width:100%;overflow:hidden;display:flex;justify-content:center}
+  .f22{position:relative;width:1878px;height:1433px;flex:none}
+  .f22 .m22{position:absolute;left:120px;top:0;width:1638px;height:860px;border-radius:34px 34px 0 0;background:#260125;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 18%,rgba(0,0,0,.55) 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 18%,rgba(0,0,0,.55) 55%,transparent 100%)}
+  .f22 .q22{position:absolute;width:96px;height:84px;border-radius:6px;background:#280c26;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 330px,transparent 560px);mask-image:linear-gradient(180deg,#000 0,#000 330px,transparent 560px)}
+  .f22 .a22{position:absolute;left:535px;top:366px;width:808px;font-weight:500;font-size:24px;line-height:35px;color:#f7cef6}
+  .f22 .b22{position:absolute;left:535px;top:506px;width:808px;font-weight:700;font-size:35px;line-height:41.5px;color:#f7cef6}
+  .f22 .c22{position:absolute;left:0;top:960px;width:1878px;text-align:center;font-weight:700;font-size:72px;line-height:84px;color:#f7cef6}
+  .d22{width:100%;display:flex;overflow:hidden}
+  .d22 i{flex:1;display:block;height:100%}
+  .s23{position:relative;width:100%;background:#260125;overflow:hidden}
+  .f23{position:relative;width:1920px;height:399px;color:#d94ad4;font-family:'IBM Plex Sans Condensed','Darker Grotesque',sans-serif;font-weight:300}
+  .f23 .r1,.f23 .r2,.f23 .r3{position:absolute;left:0;width:1920px;text-align:center;font-size:22px;line-height:35px}
+  .f23 .r1{top:77px}.f23 .r2{top:115px}.f23 .r3{top:153px}
+  .f23 .cp{position:absolute;left:0;width:1920px;top:294px;text-align:center;font-size:14px;line-height:35px}
+  .f18 .nt18.n20{top:384px;height:147px}
+  .f18 .nt18.n21{left:1469px;top:391px;width:180px;height:147px;padding:0 22px;white-space:normal;display:flex;align-items:center;justify-content:center}
+  .f18 .hl21{position:absolute;left:1015px;top:1px;width:374px;height:844px;background:#2f032f;border:1px solid rgba(246,246,95,.45);box-sizing:border-box;pointer-events:none}
+  .f18 .sv18{position:absolute;left:0;top:0;pointer-events:none;animation:shin .5s .75s both}
+  .f18 .sh18{position:absolute;pointer-events:none;color:#f6f65f;animation:shin .5s .75s both}
+  .f18 .sh18 .n{font-weight:800;font-size:40px;line-height:40px}
+  .f18 .sh18 .s{font-weight:600;font-size:14px;line-height:18px;color:#c39ac2;margin-top:2px;white-space:nowrap}
+  @keyframes shin{from{opacity:0}to{opacity:1}}
+  .f18 .nt18 b{font-weight:800;color:var(--hi)}
+  .next{height:60vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8vw;font-size:clamp(20px,2vw,30px);font-weight:500;opacity:.8}
+</style>
+<script crossorigin src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script>
+/*!
+ * heroine-faces.js — sassy, sketchy Indian heroine face pills as SVG strings.
+ *
+ *   HeroineFaces.generate({ seed: 42 })            → '<svg …>' (one random face)
+ *   HeroineFaces.makePack(200)                      → [{ id, seed, skin, traits }, …]  (no two alike)
+ *   HeroineFaces.generate(pack[i])                  → render a face from the pack
+ *
+ * generate() options: seed, skin (0–9 or hex), traits ({ eyes:'wing', … } to force any trait),
+ *                     doodles (true), background ('none' or hex)
+ * makePack(count, { packSeed, tones:[0–9 per face] })
+ */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.HeroineFaces = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var SKIN_TONES = ['#FBC3CB', '#F1ABB6', '#E693A2', '#D87D8F', '#C6697C',
+                    '#B2576B', '#9C475A', '#833A4B', '#692F3C', '#50242E'];
+  var STYLES = {
+    eyes: ['wing', 'sideeye', 'smoky', 'wink', 'sultry', 'doll', 'cat', 'diva', 'shades', 'eyeroll'],
+    brows: ['arch', 'raised', 'sharp', 'thick', 'thin90s', 'angry', 'feather', 'unimpressed'],
+    mouth: ['smirk', 'pout', 'smile', 'kiss', 'bite', 'laugh', 'tongue', 'full', 'sidesmile'],
+    hair: ['open', 'sideswept', 'bun', 'bob', 'puff', 'pony', 'curls', 'fringe', 'waves',
+           'pixie', 'curtain', 'wolf', 'spacebuns', 'clawclip', 'slick', 'messybun', 'halfup'],
+    hairColor: ['#1E1A1B', '#2A201E', '#262428', '#33241F', '#4A2423', '#3A2A22'],
+    lip: ['#C8102E', '#7A1023', '#8E2B5A', '#D8467A', '#A6402A', '#E0605A', 'nude'],
+    shadow: ['none', '#A64DEB', '#D9A441', '#2E7C78', '#7A1023'],
+    ears: ['jhumka', 'hoop', 'chandbali', 'stud', 'drop', 'tassel'],
+    nose: ['none', 'stud', 'nath', 'ring'],
+    forehead: ['dot', 'big', 'tikka', 'tilak', 'gem', 'none'],
+    extra: ['flower', 'mole', 'shadesup', 'clip', 'none', 'blush']
+  };
+  var INK = '#1C1718', WHITE = '#FFFBF2', GOLD = '#D9A441', RED = '#C81E35';
+  var UID = 0;
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function f(v) { return Math.round(v * 10) / 10; }
+  function mix(a, b, t) {
+    var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16);
+    return '#' + [16, 8, 0].map(function (s) {
+      var p = (x >> s) & 255, q = (y >> s) & 255;
+      return ('0' + Math.round(p + (q - p) * t).toString(16)).slice(-2);
+    }).join('');
+  }
+  function smooth(pts, closed) {
+    var n = pts.length;
+    if (n < 2) return '';
+    var P = function (i) { return closed ? pts[(i + n) % n] : pts[Math.max(0, Math.min(n - 1, i))]; };
+    var d = 'M' + f(pts[0][0]) + ' ' + f(pts[0][1]);
+    for (var i = 0, last = closed ? n : n - 1; i < last; i++) {
+      var p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
+      d += 'C' + f(p1[0] + (p2[0] - p0[0]) / 6) + ' ' + f(p1[1] + (p2[1] - p0[1]) / 6) + ' ' +
+           f(p2[0] - (p3[0] - p1[0]) / 6) + ' ' + f(p2[1] - (p3[1] - p1[1]) / 6) + ' ' + f(p2[0]) + ' ' + f(p2[1]);
+    }
+    return d + (closed ? 'Z' : '');
+  }
+  function raw(pts, closed) {
+    return pts.map(function (p, i) { return (i ? 'L' : 'M') + f(p[0]) + ' ' + f(p[1]); }).join('') + (closed ? 'Z' : '');
+  }
+  function rrect(x, y, w, h, r, step) {
+    step = step || 7; r = Math.min(r, w / 2, h / 2);
+    var pts = [];
+    function seg(x1, y1, x2, y2) {
+      var n = Math.max(1, Math.round(Math.hypot(x2 - x1, y2 - y1) / step));
+      for (var i = 0; i < n; i++) pts.push([x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n]);
+    }
+    function arc(cx, cy, a0) {
+      for (var i = 0; i < 4; i++) { var a = a0 + i * Math.PI / 8; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+    }
+    seg(x + r, y, x + w - r, y);         arc(x + w - r, y + r, -Math.PI / 2);
+    seg(x + w, y + r, x + w, y + h - r); arc(x + w - r, y + h - r, 0);
+    seg(x + w - r, y + h, x + r, y + h); arc(x + r, y + h - r, Math.PI / 2);
+    seg(x, y + h - r, x, y + r);         arc(x + r, y + r, Math.PI);
+    return pts;
+  }
+  function ellipse(cx, cy, rx, ry, n) {
+    var pts = []; n = n || 14;
+    for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2; pts.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]); }
+    return pts;
+  }
+  function poly(corners, step) {
+    var pts = [], n = corners.length;
+    for (var i = 0; i < n; i++) {
+      var a = corners[i], b = corners[(i + 1) % n];
+      var k = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / step));
+      for (var j = 0; j < k; j++) pts.push([a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k]);
+    }
+    return pts;
+  }
+
+  // ======================================================================
+  function generate(opts) {
+    opts = opts || {};
+    var seed = opts.seed != null ? (opts.seed >>> 0) : Math.floor(Math.random() * 1e9);
+    var R = mulberry32(seed);
+    var rand = function (a, b) { return a + R() * (b - a); };
+    var pick = function (a) { return a[Math.floor(R() * a.length)]; };
+    var out = '', rimCol = null;
+
+    function jit(pts, amp) { return pts.map(function (p) { return [p[0] + rand(-amp, amp), p[1] + rand(-amp, amp)]; }); }
+    function shape(pts, o) {
+      o = o || {};
+      var fill = o.fill || 'none', stroke = o.stroke === undefined ? INK : o.stroke;
+      var sw = o.sw == null ? 2.2 : o.sw, amp = o.amp == null ? 1 : o.amp, closed = o.closed !== false;
+      var mk = o.raw ? raw : smooth;
+      var op = o.opacity != null ? ' opacity="' + o.opacity + '"' : '';
+      var dPath = mk(jit(pts, amp), closed), s = '';
+      if (rimCol && stroke === INK && o.rim !== false)
+        s += '<path d="' + dPath + '" fill="none" stroke="' + rimCol + '" stroke-width="' + f(sw + 2) + '" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>';
+      s += '<path d="' + dPath + '" fill="' + (closed ? fill : 'none') + '" stroke="' + (stroke || 'none') +
+        '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"' + op + '/>';
+      if (stroke && o.double !== false)
+        s += '<path d="' + mk(jit(pts, amp * 1.8), closed) + '" fill="none" stroke="' + stroke + '" stroke-width="' + f(sw * 0.45) +
+          '" stroke-linecap="round" opacity="0.55"/>';
+      return s;
+    }
+    function line(pts, o) { o = o || {}; o.closed = false; return shape(pts, o); }
+    function circle(cx, cy, r, fill, extra) {
+      return '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(r) + '" fill="' + fill + '"' + (extra || '') + '/>';
+    }
+    var ol = function (w) { return ' stroke="' + INK + '" stroke-width="' + (w || 1) + '"'; };
+
+    // ---------- traits ----------
+    var T = {};
+    Object.keys(STYLES).forEach(function (k) { T[k] = pick(STYLES[k]); });
+    var skinRoll = Math.floor(R() * SKIN_TONES.length);
+    if (opts.traits) for (var tk in opts.traits) if (opts.traits[tk] != null) T[tk] = opts.traits[tk];
+    if (T.eyes === 'shades' && T.extra === 'shadesup') T.extra = 'mole';
+    var skin = opts.skin == null ? SKIN_TONES[skinRoll]
+             : typeof opts.skin === 'number' ? SKIN_TONES[Math.max(0, Math.min(9, opts.skin))] : opts.skin;
+    var skinDark = mix(skin, '#000000', 0.14);
+    var sk = parseInt(skin.slice(1), 16);
+    var bright = (0.299 * (sk >> 16 & 255) + 0.587 * (sk >> 8 & 255) + 0.114 * (sk & 255)) / 255;
+    if (bright < 0.42) rimCol = mix(skin, '#FFFFFF', 0.5);   // dark skin: soft light edge so outlines read
+    var hair = T.hairColor, hi = mix(hair, '#FFFFFF', 0.22);
+    var lipCol = T.lip === 'nude' ? mix(skin, '#4A1520', 0.5) : T.lip;
+    var shadowCol = T.shadow === 'none' ? null : T.shadow;
+    var gem = pick([RED, '#1F7A5C', '#2F4AA0', RED, '#7A1023']);
+    var accent = pick(['#A64DEB', RED, '#E1A73B', '#2E7C78', '#E05A8A']);
+
+    // ---------- geometry ----------
+    var W = 220, cx = 110, cy = 120;
+    var w = rand(118, 138), h = rand(108, 124), rr = rand(14, 26);
+    var top = cy - h / 2, x = cx - w / 2, bot = top + h;
+    var tilt = rand(-7, 7);
+    var s = R() < 0.5 ? -1 : 1;          // side for part / pony / bun
+    var look = R() < 0.5 ? -1 : 1;       // where she's looking / smirking
+
+    // ---------- background + doodles ----------
+    if (opts.background && opts.background !== 'none')
+      out += '<rect x="-10" y="-10" width="' + (W + 20) + '" height="' + (W + 20) + '" fill="' + opts.background + '"/>';
+    var dood = '', nD = Math.floor(rand(6, 11));
+    for (var d = 0; d < nD; d++) {
+      var dx = rand(8, 212), dy = rand(8, 212), ty = pick(['dash', 'dash', 'dot', 'spark', 'spark', 'tick']);
+      if (dx > x - 30 && dx < x + w + 30 && dy > top - 34 && dy < bot + 28) continue;
+      if (ty === 'dot') dood += circle(dx, dy, rand(1, 1.8), INK);
+      else if (ty === 'dash') { var a0 = rand(0, Math.PI), L0 = rand(3, 7);
+        dood += line([[dx, dy], [dx + Math.cos(a0) * L0, dy + Math.sin(a0) * L0]], { sw: 1.6, double: false, amp: 0.3, rim: false }); }
+      else if (ty === 'tick') dood += line([[dx - 3, dy], [dx, dy + 3], [dx + 4, dy - 4]], { sw: 1.4, double: false, amp: 0.3, rim: false });
+      else { var k5 = rand(3.5, 6), sc = R() < 0.4 ? '#A64DEB' : INK;
+        dood += '<path d="M' + f(dx) + ' ' + f(dy - k5) + 'Q' + f(dx) + ' ' + f(dy) + ' ' + f(dx + k5) + ' ' + f(dy) + 'Q' + f(dx) + ' ' + f(dy) +
+          ' ' + f(dx) + ' ' + f(dy + k5) + 'Q' + f(dx) + ' ' + f(dy) + ' ' + f(dx - k5) + ' ' + f(dy) + 'Q' + f(dx) + ' ' + f(dy) + ' ' +
+          f(dx) + ' ' + f(dy - k5) + 'Z" fill="' + sc + '"/>'; }
+    }
+    if (opts.doodles !== false) out += '<g id="doodles">' + dood + '</g>';
+
+    out += '<g transform="rotate(' + f(tilt) + ' ' + cx + ' ' + cy + ')">';
+
+    // ---------- hair: behind the head ----------
+    function bun(bx, by, r) {
+      var o = shape(ellipse(bx, by, r, r * 0.92, 14), { fill: hair }), sp = [];
+      for (var i = 0; i <= 28; i++) { var t = i / 28, an = t * Math.PI * 4.2, rad = r * 0.78 * (1 - t) + 1;
+        sp.push([bx + rad * Math.cos(an), by + rad * 0.9 * Math.sin(an)]); }
+      return o + line(sp, { sw: 1.3, stroke: hi, double: false, amp: 0.4 });
+    }
+    function flowers(bx, by, r, a0, a1, n) {
+      var o = '';
+      for (var i = 0; i < n; i++) { var a = a0 + (a1 - a0) * i / (n - 1);
+        o += circle(bx + r * Math.cos(a), by + r * Math.sin(a), 3.3, '#FFFDF6', ol(0.9)); }
+      return o;
+    }
+    var hb = T.hair, hb0 = bot - 4;   // hair never goes below the pill
+    function backRect(padL, padR, padT, rad, mapFn) {
+      var pts = rrect(x - padL, top - padT, w + padL + padR, hb0 - (top - padT), rad, 6);
+      out += shape(mapFn ? pts.map(mapFn) : pts, { fill: hair });
+    }
+    var sideOut = function (q) { return Math.abs(q[0] - cx) > w / 2 + 2 && q[1] > top + 18 && q[1] < hb0 - 6; };
+    if (hb === 'open' || hb === 'fringe' || hb === 'curtain' || hb === 'halfup') backRect(10, 10, 7, rr + 8);
+    if (hb === 'sideswept') backRect(s < 0 ? 8 : 18, s < 0 ? 18 : 8, 9, rr + 10);
+    if (hb === 'waves') backRect(12, 12, 7, rr + 8, function (q) { return sideOut(q) ? [q[0] + Math.sign(q[0] - cx) * Math.sin(q[1] / 6) * 3.5, q[1]] : q; });
+    if (hb === 'wolf') { var zz = 0; backRect(12, 12, 9, rr + 6, function (q) { return sideOut(q) ? [q[0] + Math.sign(q[0] - cx) * ((zz++ % 2) ? 7 : 0), q[1]] : q; }); }
+    if (hb === 'bob') out += shape(rrect(x - 9, top - 6, w + 18, h * 0.8, rr + 6), { fill: hair });
+    if (hb === 'puff') { backRect(7, 7, 4, rr + 6); out += shape(ellipse(cx, top + 2, w * 0.38, 17, 16), { fill: hair }); }
+    if (hb === 'curls') {
+      var big = rrect(x - 12, top - 10, w + 24, hb0 - top + 10, rr + 10, 15);
+      out += shape(big, { fill: hair });
+      big.forEach(function (q) { if (q[1] < hb0 - 12) out += shape(ellipse(q[0], q[1], rand(8, 11.5), rand(8, 11), 10), { fill: hair, sw: 1.8, double: false }); });
+    }
+    if (hb === 'bun') {
+      var bbx = cx + s * w * 0.26, bby = top - 6, bR = rand(17, 21);
+      out += bun(bbx, bby, bR) + flowers(bbx, bby, bR + 1, Math.PI * 0.95, Math.PI * 2.05, 7);
+    }
+    if (hb === 'messybun') {
+      var mbx = cx + rand(-6, 6), mby = top - 10, mR = rand(19, 23);
+      out += bun(mbx, mby, mR);
+      for (var lp = 0; lp < 5; lp++) {
+        var la = rand(Math.PI * 1.05, Math.PI * 1.95), lx0 = mbx + mR * Math.cos(la), ly0 = mby + mR * Math.sin(la);
+        out += line([[lx0, ly0], [lx0 + Math.cos(la) * 10 + rand(-4, 4), ly0 + Math.sin(la) * 10 - 2], [lx0 + Math.cos(la + 0.6) * 7, ly0 + Math.sin(la + 0.6) * 7]], { sw: 1.4, double: false, amp: 0.4, rim: false });
+      }
+    }
+    if (hb === 'spacebuns') [-1, 1].forEach(function (q) { out += bun(cx + q * w * 0.32, top - 4, rand(13, 15)); });
+    if (hb === 'halfup') out += bun(cx + rand(-4, 4), top - 9, rand(11, 13));
+    if (hb === 'clawclip') {
+      var ccx = cx + s * w * 0.12, ccy = top - 7;
+      out += bun(ccx, ccy, rand(15, 18));
+      out += shape(rrect(ccx - 14, ccy - 6, 28, 9, 3, 4), { fill: accent, sw: 1.8, amp: 0.3 });
+      for (var ct = 0; ct < 5; ct++) out += line([[ccx - 10 + ct * 5, ccy + 3], [ccx - 10 + ct * 5 + 0.5, ccy + 9]], { sw: 2, stroke: accent, double: false, amp: 0.2 });
+    }
+    if (hb === 'pony') {
+      var tx = cx + s * w * 0.3, tY = top + 2;
+      out += shape([[tx, tY - 4], [tx + s * 30, tY - 10], [cx + s * (w / 2 + 30), top + 28], [cx + s * (w / 2 + 27), top + h * 0.6],
+                    [cx + s * (w / 2 + 14), top + h * 0.86], [cx + s * (w / 2 + 11), top + h * 0.6], [cx + s * (w / 2 + 12), top + 36], [tx + s * 12, tY + 8]],
+                   { fill: hair });
+      out += line([[cx + s * (w / 2 + 18), top + 30], [cx + s * (w / 2 + 20), top + h * 0.6], [cx + s * (w / 2 + 16), top + h * 0.78]], { sw: 1.1, stroke: hi, double: false, amp: 0.5 });
+    }
+    // loose, free-flowing strands beside the face (they stop above the pill's bottom)
+    if (['open', 'sideswept', 'waves', 'curtain', 'wolf', 'halfup', 'fringe', 'curls'].indexOf(hb) >= 0) {
+      [-1, 1].forEach(function (q) {
+        for (var st = 0; st < 2; st++) {
+          var bx0 = cx + q * (w / 2 + 6 + st * 4), out0 = rand(12, 22);
+          var jp = jit([[bx0 - q * 6, top + h * rand(0.2, 0.32)], [bx0 + q * out0, top + h * rand(0.5, 0.62)], [bx0 + q * (out0 * 0.4), top + h * 0.78], [bx0 + q * rand(6, 16), hb0 - rand(6, 14)]], 0.6);
+          out += line(jp, { sw: 4.8, amp: 0, double: false, rim: false }) + line(jp, { sw: 2.6, stroke: hair, amp: 0, double: false });
+        }
+      });
+    }
+
+    // ---------- head ----------
+    out += shape(rrect(x, top, w, h, rr), { fill: skin, sw: 2.4 });
+
+    // ---------- hair cap ----------
+    var capType = (hb === 'fringe' || hb === 'wolf') ? 'fringe' : (hb === 'sideswept' || hb === 'waves' || hb === 'pixie') ? 'side'
+                : hb === 'curls' ? 'curly' : hb === 'curtain' ? 'curtain' : (hb === 'slick' || hb === 'clawclip') ? 'slick'
+                : (R() < 0.5 ? 'center' : 'side');
+    var partX = capType === 'slick' ? cx : capType === 'side' ? cx + s * w * rand(0.18, 0.26) : cx + rand(-3, 3);
+    var partY = top + h * rand(0.07, 0.12);
+    var sideY = top + h * rand(0.34, 0.44);
+    var fy = top + h * rand(0.23, 0.29);
+    var p = 3, X0 = x - p, X1 = x + w + p, Tt = top - p, r2 = rr + p;
+    function capY(xq) {
+      if (capType === 'fringe') return fy;
+      var right = xq >= partX, span = right ? (X1 - 4 - partX) : (partX - X0 - 4);
+      var sY = sideY, ex = 0.55;
+      if (capType === 'side') { var near = (right ? 1 : -1) === s;
+        sY = hb === 'pixie' ? (near ? top + h * 0.2 : top + h * 0.34) : (near ? top + h * 0.3 : top + h * 0.48); ex = near ? 0.55 : 0.8; }
+      if (capType === 'curtain') { sY = top + h * 0.44; ex = 0.4; }
+      if (capType === 'slick') return top + h * (0.17 + 0.16 * Math.pow(Math.min(1, Math.abs(xq - cx) / (w / 2)), 2.2));
+      var fr = Math.min(1, Math.abs(xq - partX) / span);
+      var y = partY + (sY - partY) * Math.pow(fr, ex);
+      if (capType === 'curly') y += Math.abs(Math.sin(fr * Math.PI * 3)) * 4;
+      return y;
+    }
+    var outer = [], yy, xx, i2;
+    var yL = capY(X0 + 4), yR = capY(X1 - 4);
+    for (yy = yL; yy > Tt + r2; yy -= 8) outer.push([X0, yy]);
+    for (i2 = 0; i2 <= 4; i2++) { var a1 = Math.PI + i2 * Math.PI / 8; outer.push([X0 + r2 + r2 * Math.cos(a1), Tt + r2 + r2 * Math.sin(a1)]); }
+    for (xx = X0 + r2 + 8; xx < X1 - r2; xx += 8) outer.push([xx, Tt]);
+    for (i2 = 0; i2 <= 4; i2++) { var a2 = -Math.PI / 2 + i2 * Math.PI / 8; outer.push([X1 - r2 + r2 * Math.cos(a2), Tt + r2 + r2 * Math.sin(a2)]); }
+    for (yy = Tt + r2 + 8; yy <= yR; yy += 8) outer.push([X1, yy]);
+    var lowerR = [], lowerL = [], nS = 9;
+    if (capType === 'fringe') {
+      lowerR.push([X1 - 3, sideY]);
+      var kk = 0;
+      for (xx = X1 - 10; xx > X0 + 10; xx -= 9) lowerR.push([xx, fy + (hb === 'wolf' ? (kk++ % 2 ? rand(4, 7) : rand(-3, 0)) : (kk++ % 2 ? 3.5 : -1))]);
+      lowerR.push([X0 + 3, sideY]);
+    } else {
+      for (i2 = 0; i2 <= nS; i2++) { xx = X1 - 4 + (partX - (X1 - 4)) * i2 / nS; lowerR.push([xx, capY(xx)]); }
+      for (i2 = 1; i2 <= nS; i2++) { xx = partX + (X0 + 4 - partX) * i2 / nS; lowerL.push([xx, capY(xx - 0.01)]); }
+    }
+    out += shape(outer.concat(lowerR, lowerL), { fill: hair, sw: 2.2, amp: 0.9 });
+    if (capType === 'fringe') {
+      for (i2 = 0; i2 < 6; i2++) { var sx = x + w * (0.15 + i2 * 0.14); out += line([[sx, top + 3], [sx + 2, fy - 4]], { sw: 1.1, stroke: hi, double: false, amp: 0.5 }); }
+    } else {
+      [0.3, 0.55, 0.78].forEach(function (q) {
+        [lowerR.slice(1, -1), lowerL.slice(0, -1)].forEach(function (half) {
+          if (half.length < 2) return;
+          out += line(half.map(function (P) { return [P[0] + (partX - P[0]) * q, P[1] + (top + 2 - P[1]) * q]; }), { sw: 1.1, stroke: hi, double: false, amp: 0.5 });
+        });
+      });
+    }
+    if (capType === 'slick') [0.25, 0.5, 0.75].forEach(function (q) {
+      out += line([[x + w * q, top + h * 0.15], [x + w * (q + (0.5 - q) * 0.3), top + 4]], { sw: 1.6, stroke: '#FFFFFF', double: false, opacity: 0.35, amp: 0.3 });
+    });
+    if (hb === 'pixie') for (i2 = 0; i2 < 7; i2++) {
+      var px0 = x + w * (0.1 + 0.8 * i2 / 6);
+      out += line([[px0, top - 1], [px0 + rand(-5, 5), top - rand(6, 10)]], { sw: 2.2, amp: 0.4, rim: false });
+    }
+    for (i2 = 0; i2 < Math.floor(rand(2, (hb === 'messybun' || hb === 'pixie') ? 7 : 4)); i2++) {
+      var fx0 = x + w * rand(0.15, 0.85);
+      out += line([[fx0, top + 1], [fx0 + rand(-6, 6), top - rand(5, 9)], [fx0 + rand(-12, 12), top - rand(10, 16)]], { sw: 1.2, double: false, amp: 0.5, rim: false });
+    }
+    if (hb === 'pony') out += shape(ellipse(cx + s * w * 0.3, top + 1, 6, 4.5, 10), { fill: accent, sw: 1.6, amp: 0.3 });
+
+    // ---------- face layout ----------
+    var fx = cx + rand(-1, 1) * w * 0.06;
+    var eyeY = top + h * rand(0.53, 0.57);
+    var er = rand(8, 10.5);
+    var edx = w * rand(0.17, 0.2);
+    var browY = eyeY - er - rand(5, 8), browLen = rand(15, 20);
+    var ny = top + h * rand(0.7, 0.74), nx = fx + look * rand(0, 2);
+    var mw = rand(15, 20), mx = fx + look * 2, my = Math.min(bot - 14, ny + rand(13, 16));
+    var earY = top + h * rand(0.56, 0.63);
+    var noseStyle = pick(['hook', 'line', 'button', 'tiny']);
+    var glow = R() < 0.45;
+    var lensStyle = pick(['cat', 'round', 'square']), lensCol = pick([INK, INK, '#4B2160', '#6E1426']);
+
+    // ---------- extras that sit on the hair ----------
+    if (T.extra === 'flower') {
+      var flx = -s > 0 ? x + w - 4 : x + 4, fly = top + h * 0.28, fc = pick(['#D7263D', '#E05A8A', '#F4F1EA', '#E1A73B']);
+      for (i2 = 0; i2 < 5; i2++) { var fa = i2 / 5 * Math.PI * 2;
+        out += shape(ellipse(flx + Math.cos(fa) * 6, fly + Math.sin(fa) * 6, 5.5, 5.5, 10), { fill: fc, sw: 1.4, double: false, amp: 0.3 }); }
+      out += circle(flx, fly, 3, '#F2C14E', ol(1));
+    }
+    if (T.extra === 'shadesup') {
+      [-1, 1].forEach(function (q) { out += shape(ellipse(cx + q * 15, top + h * 0.12, 11, 7.5, 12), { fill: INK, sw: 1.6, amp: 0.3 }) +
+        line([[cx + q * 15 - 5, top + h * 0.12 - 1], [cx + q * 15 - 1, top + h * 0.12 - 4]], { sw: 1.4, stroke: '#FFFFFF', double: false, amp: 0.1 }); });
+      out += line([[cx - 4, top + h * 0.11], [cx + 4, top + h * 0.11]], { sw: 2, double: false, amp: 0.2 });
+    }
+    if (T.extra === 'clip') {
+      var clx = cx - s * w * 0.3, cly = top + h * 0.2;
+      out += line([[clx - 9, cly + 4], [clx + 9, cly - 4]], { sw: 4.5, stroke: GOLD, double: false, amp: 0.2 });
+      [-6, 0, 6].forEach(function (o) { out += circle(clx + o, cly - o * 0.45, 2.2, '#FFFDF6', ol(0.8)); });
+    }
+
+    // ---------- cheeks ----------
+    if (T.extra === 'blush') [-1, 1].forEach(function (q) {
+      out += shape(ellipse(fx + q * (edx + 4), eyeY + er + 10, 9.5, 5.5, 10), { fill: mix(skin, '#D9344F', 0.45), stroke: null, opacity: 0.6, amp: 0.3 });
+    });
+    if (glow) [-1, 1].forEach(function (q) {
+      out += line([[fx + q * (edx - 2), eyeY + er + 8], [fx + q * (edx + 8), eyeY + er + 4]], { sw: 2, stroke: '#FFFFFF', double: false, opacity: 0.5, amp: 0.2 });
+    });
+
+    // ---------- eyes ----------
+    function almond(ex, sd, tiltUp) {
+      var xi = ex - sd * er * 1.15, yi = eyeY + er * 0.08, xo = ex + sd * er * 1.2, yo = eyeY - tiltUp;
+      var up = [], lo = [];
+      for (var i = 0; i <= 10; i++) { var t = i / 10, bx = xi + (xo - xi) * t, by = yi + (yo - yi) * t;
+        up.push([bx, by - Math.sin(Math.PI * t) * er * 0.8]); lo.push([bx, by + Math.sin(Math.PI * t) * er * 0.5]); }
+      return { up: up, lo: lo, xi: xi, yi: yi, xo: xo, yo: yo };
+    }
+    function shadowAbove(A, amt) {
+      if (!shadowCol) return;
+      var pts = A.up.slice();
+      for (var i = 10; i >= 0; i--) { var t = i / 10; pts.push([A.up[i][0], A.up[i][1] - Math.sin(Math.PI * t) * er * amt - 1]); }
+      out += shape(pts, { fill: shadowCol, stroke: null, opacity: 0.6, amp: 0.3 });
+    }
+    function eyeAlmond(ex, sd, o) {
+      var A = almond(ex, sd, o.tilt || er * 0.15);
+      shadowAbove(A, o.smoky ? 1.1 : 0.8);
+      var pts = A.up.concat(A.lo.slice(1, 10).reverse());
+      var id = 'hf' + seed + '_' + (UID++);
+      out += '<clipPath id="' + id + '"><path d="' + smooth(pts, true) + '"/></clipPath>';
+      out += shape(pts, { fill: WHITE, sw: 1.4, amp: 0.3, double: false });
+      var ix = ex + (o.pdx || 0) * er * 0.5, iy = eyeY - er * 0.1 + (o.pdy || 0) * er * 0.3;
+      out += '<g clip-path="url(#' + id + ')">' + circle(ix, iy, er * 0.58, '#3A2622') + circle(ix, iy, er * 0.3, INK) +
+        circle(ix - er * 0.17, iy - er * 0.2, er * 0.12, '#FFFFFF') + '</g>';
+      var lash = A.up;
+      if (o.lid) {
+        var lidLine = [];
+        for (var i = 0; i <= 10; i++) { var t = i / 10;
+          lidLine.push([A.xi + (A.xo - A.xi) * t, A.yi + (A.yo - A.yi) * t - Math.sin(Math.PI * t) * er * 0.8 * (1 - o.lid)]); }
+        out += shape(A.up.concat(lidLine.slice().reverse()), { fill: shadowCol ? mix(shadowCol, skin, 0.35) : skinDark, sw: 1.4, amp: 0.2, double: false });
+        lash = lidLine;
+      }
+      if (o.lower) out += line(A.lo, { sw: 1.5, amp: 0.2, double: false });
+      out += line(lash, { sw: 3, amp: 0.25, double: false });
+      var wl = o.wing || 0.7, tip = [A.xo + sd * er * wl, A.yo - er * 0.55 * wl];
+      out += shape([[A.xo, A.yo + 0.8], tip, lash[8]], { fill: INK, sw: 1.2, amp: 0.15, raw: true, double: false });
+      (o.lashes || [0.55, 0.72]).forEach(function (t) {
+        var bp = lash[Math.round(t * 10)], len = o.long ? 6 : 4.5;
+        out += line([bp, [bp[0] + sd * len * 0.55, bp[1] - len]], { sw: 1.4, amp: 0.15, double: false });
+      });
+    }
+    function eyeRound(ex, sd, pdy) {
+      out += shape(ellipse(ex, eyeY, er * 0.95, er * 1.1, 14), { fill: WHITE, sw: 1.8, amp: 0.3 });
+      out += circle(ex + look * er * 0.35, eyeY + pdy * er * 0.6, er * 0.32, INK) + circle(ex + look * er * 0.35 - 1, eyeY + pdy * er * 0.6 - 1.2, 0.9, '#FFFFFF');
+      var arc = [];
+      for (var i = 0; i <= 8; i++) { var a = Math.PI + i / 8 * Math.PI; arc.push([ex + er * 0.95 * Math.cos(a), eyeY + er * 1.1 * Math.sin(a)]); }
+      out += line(arc, { sw: 2.8, amp: 0.2, double: false });
+      [0.62, 0.78, 0.92].forEach(function (t) {
+        var a = sd > 0 ? Math.PI + t * Math.PI : 2 * Math.PI - t * Math.PI;
+        var bx = ex + er * 0.95 * Math.cos(a), by = eyeY + er * 1.1 * Math.sin(a);
+        out += line([[bx, by], [bx + sd * 3.5, by - 3.5]], { sw: 1.4, amp: 0.1, double: false });
+      });
+    }
+    function eyeArc(ex, sd, dir) { // dir 1 = closed (down curve), -1 = happy (^)
+      var pts = [];
+      for (var i = 0; i <= 8; i++) { var t = i / 8; pts.push([ex - er + 2 * er * t, eyeY + dir * (Math.sin(Math.PI * t) * er * 0.42 - er * 0.12)]); }
+      if (shadowCol && dir > 0) out += shape(pts.concat(pts.slice().reverse().map(function (q, i) {
+        return [q[0], q[1] - Math.sin(Math.PI * (8 - i) / 8) * er * 0.9 - 2]; })), { fill: shadowCol, stroke: null, opacity: 0.55, amp: 0.2 });
+      out += line(pts, { sw: 3, amp: 0.3, double: false });
+      var lt = dir > 0 ? [0.45, 0.6, 0.75, 0.9] : [0.8, 0.95];
+      lt.forEach(function (t) {
+        var tt = sd > 0 ? t : 1 - t, bx = ex - er + 2 * er * tt, by = eyeY + dir * (Math.sin(Math.PI * tt) * er * 0.42 - er * 0.12);
+        out += line([[bx, by], [bx + sd * 3, by + dir * 4.5]], { sw: 1.4, amp: 0.1, double: false });
+      });
+    }
+    function lens(ex, sd) {
+      var o = '';
+      if (lensStyle === 'cat') o = shape(poly([[ex - sd * er * 1.25, eyeY + er * 0.95], [ex - sd * er * 1.4, eyeY - er * 0.7],
+        [ex + sd * er * 1.75, eyeY - er * 1.3], [ex + sd * er * 1.3, eyeY + er * 0.85]], 5), { fill: lensCol, sw: 2.6, amp: 0.4 });
+      if (lensStyle === 'round') o = shape(ellipse(ex, eyeY, er * 1.45, er * 1.3, 16), { fill: lensCol, sw: 2.6, amp: 0.4 });
+      if (lensStyle === 'square') o = shape(rrect(ex - er * 1.5, eyeY - er * 1.1, er * 3, er * 2.2, 5, 5), { fill: lensCol, sw: 2.6, amp: 0.4 });
+      o += line([[ex - er * 0.8, eyeY], [ex - er * 0.2, eyeY - er * 0.6]], { sw: 1.6, stroke: '#FFFFFF', double: false, opacity: 0.8, amp: 0.1 });
+      o += line([[ex - er * 0.4, eyeY + er * 0.35], [ex - er * 0.05, eyeY]], { sw: 1.2, stroke: '#FFFFFF', double: false, opacity: 0.6, amp: 0.1 });
+      return o;
+    }
+    function eye(ex, sd) {
+      switch (T.eyes) {
+        case 'wing': eyeAlmond(ex, sd, { pdx: look * 0.4 }); break;
+        case 'sideeye': eyeAlmond(ex, sd, { pdx: look, lid: 0.45 }); break;
+        case 'smoky': eyeAlmond(ex, sd, { pdx: look * 0.3, smoky: true, lower: true, lashes: [0.5, 0.65, 0.8] }); break;
+        case 'wink': if (sd === look) eyeArc(ex, sd, -1); else eyeAlmond(ex, sd, { pdx: look * 0.3, lashes: [0.5, 0.65, 0.8] }); break;
+        case 'sultry': eyeAlmond(ex, sd, { pdy: 0.6, lid: 0.55, long: true, lashes: [0.45, 0.6, 0.75, 0.9] }); break;
+        case 'doll': eyeRound(ex, sd, 0.1); break;
+        case 'cat': eyeAlmond(ex, sd, { tilt: er * 0.55, wing: 1.25, pdx: look * 0.3 }); break;
+        case 'diva': eyeArc(ex, sd, 1); break;
+        case 'eyeroll': eyeRound(ex, sd, -0.62); break;
+        case 'shades': break;
+      }
+    }
+
+    // ---------- brows ----------
+    function brow(ex, sd) {
+      var y = browY, L = browLen, ix = ex - sd * L * 0.45, ox = ex + sd * L * 0.55;
+      if (T.brows === 'raised' && sd === look) y -= 6;
+      switch (T.brows) {
+        case 'arch': case 'raised': out += line([[ix, y + 1], [ex, y - 4], [ex + sd * L * 0.3, y - 5], [ox, y + 1.5]], { sw: 3, amp: 0.4 }); break;
+        case 'sharp': out += line([[ix, y + 1.5], [ex + sd * L * 0.22, y - 4.5], [ox, y + 2.5]], { raw: true, sw: 3.2, amp: 0.2 }); break;
+        case 'thick': out += line([[ix, y], [ex, y - 2], [ox, y]], { sw: 5.5, amp: 0.4 }); break;
+        case 'thin90s': out += line([[ix - sd, y + 1], [ex - sd * 2, y - 6], [ex + sd * L * 0.35, y - 6], [ox + sd * 2, y + 2]], { sw: 1.6, amp: 0.3 }); break;
+        case 'angry': out += line([[ix, y + 4], [ex, y], [ox, y - 2]], { sw: 3.6, amp: 0.3 }); break;
+        case 'unimpressed': out += line([[ix, y + 3], [ex, y + 2], [ox, y + 3]], { sw: 3.6, amp: 0.3 }); break;
+        case 'feather':
+          for (var i = 0; i < 7; i++) { var t = i / 6, bx = ix + (ox - ix) * t, by = y - 3.5 * Math.sin(Math.PI * t);
+            out += line([[bx - sd, by + 2.6], [bx + sd * 2.2, by - 2.6]], { sw: 1.6, double: false, amp: 0.3 }); }
+          break;
+      }
+    }
+    [-1, 1].forEach(function (sd) { var ex = fx + sd * edx; eye(ex, sd); brow(ex, sd); });
+    if (T.eyes === 'shades') {
+      [-1, 1].forEach(function (sd) { out += lens(fx + sd * edx, sd); });
+      out += line([[fx - edx + er * 1.3, eyeY - er * 0.45], [fx, eyeY - er * 0.7], [fx + edx - er * 1.3, eyeY - er * 0.45]], { sw: 2.4, double: false, amp: 0.2 });
+      out += line([[fx - edx - er * 1.4, eyeY - er * 0.6], [x + 1, eyeY - er * 0.9]], { sw: 2, double: false, amp: 0.2 });
+      out += line([[fx + edx + er * 1.4, eyeY - er * 0.6], [x + w - 1, eyeY - er * 0.9]], { sw: 2, double: false, amp: 0.2 });
+    }
+
+    // ---------- nose ----------
+    var nTop = eyeY + er * 0.3;
+    if (noseStyle === 'hook') out += line([[nx, nTop], [nx + look * 2, (nTop + ny) / 2], [nx + look * 6, ny - 2], [nx + look * 2, ny + 3], [nx - look * 3, ny + 1]], { sw: 2, amp: 0.4 });
+    if (noseStyle === 'line') out += line([[nx, nTop + 4], [nx, ny], [nx + look * 5, ny + 0.5]], { sw: 2, amp: 0.4 });
+    if (noseStyle === 'button') { out += line([[nx - 5, ny - 3], [nx - 4, ny + 1], [nx, ny + 2], [nx + 4, ny + 1], [nx + 5, ny - 3]], { sw: 1.8, amp: 0.3 });
+      out += circle(nx - 2.3, ny - 0.5, 1.1, INK) + circle(nx + 2.3, ny - 0.5, 1.1, INK); }
+    if (noseStyle === 'tiny') out += line([[nx - 3.5, ny], [nx, ny + 1.8], [nx + 3.5, ny]], { sw: 2, amp: 0.3 });
+    var nsd = -look, nostX = nx + nsd * 5.5;
+    if (T.nose === 'stud') out += circle(nostX, ny - 0.5, 2.3, pick([GOLD, '#F4F7FF']), ol(0.9)) + circle(nostX - 0.6, ny - 1.1, 0.6, '#FFFFFF');
+    if (T.nose === 'ring') out += '<circle cx="' + f(nostX) + '" cy="' + f(ny + 2.5) + '" r="3.6" fill="none" stroke="' + GOLD + '" stroke-width="1.6"/>';
+
+    // ---------- mouth ----------
+    function lips(cxm, ym, mwid, uh, lh, dl, dr, o) {
+      o = o || {};
+      var L = [cxm - mwid / 2, ym + dl], Rr = [cxm + mwid / 2, ym + dr];
+      out += shape([L, [cxm - mwid * 0.28, ym - uh + dl * 0.3], [cxm - mwid * 0.08, ym - uh * 0.95], [cxm, ym - uh * 0.6],
+                    [cxm + mwid * 0.08, ym - uh * 0.95], [cxm + mwid * 0.28, ym - uh + dr * 0.3], Rr,
+                    [cxm + mwid * 0.28, ym + lh * 0.9 + dr * 0.2], [cxm, ym + lh], [cxm - mwid * 0.28, ym + lh * 0.9 + dl * 0.2]],
+                   { fill: lipCol, sw: 1.8, amp: 0.3 });
+      out += line([L, [cxm - mwid * 0.2, ym + 0.6 + (dl + dr) * 0.15], [cxm, ym + 1 + (dl + dr) * 0.1], [cxm + mwid * 0.2, ym + 0.6 + (dl + dr) * 0.15], Rr],
+                  { sw: 1.4, amp: 0.2, double: false, rim: false });
+      if (o.teeth) out += shape(rrect(cxm - 4, ym + 0.8, 8, 3.4, 1, 2), { fill: '#FFFFFF', sw: 1, amp: 0.1, double: false });
+      out += shape(ellipse(cxm + mwid * 0.08, ym + lh * 0.55, mwid * 0.12, lh * 0.16, 8), { fill: '#FFFFFF', stroke: null, opacity: 0.45, amp: 0.1 });
+    }
+    function openMouth(depth, tongue) {
+      var L = [mx - mw / 2, my - 2], Rr = [mx + mw / 2, my - 2];
+      out += shape([L, [mx - mw * 0.25, my - 3.5], [mx, my - 2.5], [mx + mw * 0.25, my - 3.5], Rr,
+                    [mx + mw * 0.3, my + depth * 0.75], [mx, my + depth], [mx - mw * 0.3, my + depth * 0.75]], { fill: lipCol, sw: 1.8, amp: 0.3 });
+      out += shape([[mx - mw * 0.38, my - 0.6], [mx + mw * 0.38, my - 0.6], [mx + mw * 0.22, my + depth * 0.55], [mx, my + depth * 0.68], [mx - mw * 0.22, my + depth * 0.55]],
+                   { fill: '#4A1A22', sw: 1, amp: 0.2, double: false });
+      if (tongue) out += shape(ellipse(mx, my + depth * 0.5, mw * 0.18, depth * 0.16, 10), { fill: '#E0607A', stroke: null, amp: 0.1 });
+      out += shape(rrect(mx - mw * 0.32, my - 0.8, mw * 0.64, 2.8, 1, 3), { fill: '#FFFFFF', stroke: null, amp: 0.1 });
+    }
+    function heart(hx, hy, k, col) {
+      var pts = [];
+      for (var i = 0; i < 20; i++) { var t = i / 20 * Math.PI * 2;
+        pts.push([hx + k * 16 * Math.pow(Math.sin(t), 3), hy - k * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))]); }
+      return shape(pts, { fill: col, sw: 1.3, amp: 0.2, double: false });
+    }
+    var dl = look < 0 ? -4 : 1, dr = look < 0 ? 1 : -4;
+    switch (T.mouth) {
+      case 'full': lips(mx, my, mw, 5, 6, 0, 0); break;
+      case 'smirk': lips(mx, my, mw * 0.95, 4.5, 5.5, dl, dr);
+        out += line([[mx + look * (mw * 0.47 + 1), my - 6], [mx + look * (mw * 0.47 + 3), my - 2.5]], { sw: 1.3, amp: 0.2, double: false }); break;
+      case 'sidesmile': lips(mx, my, mw, 4.5, 6, look < 0 ? -5 : -2, look < 0 ? -2 : -5);
+        out += line([[mx + look * (mw / 2 + 3), my - 7], [mx + look * (mw / 2 + 4), my - 3]], { sw: 1.3, amp: 0.2, double: false }); break;
+      case 'pout': lips(mx, my, mw * 0.62, 5.5, 7, 1, 1); break;
+      case 'kiss': lips(mx, my, mw * 0.5, 5, 6, 0.5, 0.5); out += heart(mx + look * (mw * 0.5 + 12), my - 9, 0.28, lipCol); break;
+      case 'bite': lips(mx, my, mw, 4.5, 6, 0, 0, { teeth: true }); break;
+      case 'smile': openMouth(8, false); break;
+      case 'laugh': openMouth(11, true); break;
+      case 'tongue':
+        var tx2 = mx + look * 2;
+        out += shape([[tx2 - 4.5, my + 1.5], [tx2 - 4.8, my + 7], [tx2, my + 10.5], [tx2 + 4.8, my + 7], [tx2 + 4.5, my + 1.5]], { fill: '#E0607A', sw: 1.6, amp: 0.2 });
+        out += line([[tx2, my + 3], [tx2, my + 7]], { sw: 1, amp: 0.1, double: false });
+        lips(mx, my - 1, mw * 0.9, 4, 3.5, -2.5, -2.5); break;
+    }
+    if (T.extra === 'mole') out += circle(mx + look * (mw / 2 + 5), my - 6, 1.6, INK);
+    if (T.nose === 'nath') {
+      var nr = 6.2, ncx = nx + nsd * 6.5, ncy = ny + 3.5;
+      out += '<circle cx="' + f(ncx) + '" cy="' + f(ncy) + '" r="' + nr + '" fill="none" stroke="' + INK + '" stroke-width="3.2"/>' +
+             '<circle cx="' + f(ncx) + '" cy="' + f(ncy) + '" r="' + nr + '" fill="none" stroke="' + GOLD + '" stroke-width="1.8"/>';
+      out += circle(ncx + nsd * nr * 0.7, ncy + nr * 0.7, 2.2, gem, ol(0.8)) + circle(ncx, ncy + nr, 1.6, '#FFFDF6', ol(0.6));
+      out += '<path d="M' + f(ncx + nsd * nr) + ' ' + f(ncy - 2) + 'Q' + f(nsd > 0 ? x + w - 18 : x + 18) + ' ' + f(ncy + 6) + ' ' +
+             f(nsd > 0 ? x + w - 3 : x + 3) + ' ' + f(earY - 6) + '" fill="none" stroke="' + GOLD + '" stroke-width="1.3" stroke-dasharray="1.5 2"/>';
+    }
+
+    // ---------- forehead ----------
+    var bTop = capY(fx);
+    var room = (browY - 3 - bTop) / 2 - 1, bY = (bTop + browY - 3) / 2 + 1;
+    if (room > 1.8) {
+      var rad = Math.min(room, 3.2);
+      if (T.forehead === 'dot') out += circle(fx, bY, rad, pick([RED, RED, '#7A1023', INK]));
+      if (T.forehead === 'big') out += circle(fx, bY, Math.min(room, 5.5), RED, ol(0.9));
+      if (T.forehead === 'tilak') out += line([[fx, bY - Math.min(room, 6)], [fx, bY + Math.min(room, 6)]], { sw: 2.4, stroke: RED, double: false, amp: 0.2 });
+      if (T.forehead === 'gem') out += circle(fx, bY, Math.min(room, 3.8), gem, ' stroke="' + GOLD + '" stroke-width="1.3"') + circle(fx - 1, bY - 1, 0.8, '#FFFFFF');
+    }
+    if (T.forehead === 'tikka') {
+      var pr = Math.max(2.4, Math.min(room, 4.5)), py = bTop + pr + 1.5;
+      out += line([[fx, bTop - 8], [fx, py - pr]], { sw: 1.3, stroke: GOLD, double: false, amp: 0.1 });
+      out += circle(fx, py, pr, gem, ' stroke="' + GOLD + '" stroke-width="1.6"') + circle(fx - pr * 0.3, py - pr * 0.3, 0.8, '#FFFFFF');
+      out += circle(fx, py + pr + 2, 1.5, '#FFFDF6', ol(0.6));
+    }
+
+    // ---------- earrings ----------
+    [x - 1, x + w + 1].forEach(function (e) {
+      switch (T.ears) {
+        case 'stud': out += circle(e, earY, 4.2, gem, ' stroke="' + GOLD + '" stroke-width="1.6"') + circle(e - 1.2, earY - 1.2, 1, '#FFFFFF'); break;
+        case 'hoop': out += '<circle cx="' + f(e) + '" cy="' + f(earY + 10) + '" r="11" fill="none" stroke="' + INK + '" stroke-width="3.8"/>' +
+          '<circle cx="' + f(e) + '" cy="' + f(earY + 10) + '" r="11" fill="none" stroke="' + GOLD + '" stroke-width="2.2"/>'; break;
+        case 'jhumka':
+          out += circle(e, earY, 3, GOLD, ol(0.9)) + line([[e, earY + 3], [e, earY + 7]], { sw: 1.2, double: false, amp: 0.1 });
+          out += shape([[e - 8, earY + 18], [e - 6, earY + 11], [e, earY + 7], [e + 6, earY + 11], [e + 8, earY + 18]], { fill: GOLD, sw: 1.4, amp: 0.3, double: false });
+          [-6, -2, 2, 6].forEach(function (o) { out += circle(e + o, earY + 20, 1.4, GOLD, ol(0.6)); }); break;
+        case 'chandbali':
+          var cb = [], cy2 = earY + 7;
+          for (var i = 0; i <= 10; i++) { var a = i / 10 * Math.PI; cb.push([e + 10 * Math.cos(a), cy2 + 10 * Math.sin(a)]); }
+          for (i = 10; i >= 0; i--) { var a3 = i / 10 * Math.PI; cb.push([e + 5.5 * Math.cos(a3), cy2 + 3 + 5.5 * Math.sin(a3)]); }
+          out += circle(e, earY, 3, gem, ' stroke="' + GOLD + '" stroke-width="1.2"');
+          out += shape(cb, { fill: GOLD, sw: 1.3, amp: 0.2, double: false });
+          for (i = 1; i < 6; i++) { var a4 = i / 6 * Math.PI; out += circle(e + 12.5 * Math.cos(a4), cy2 + 12.5 * Math.sin(a4), 1.5, '#FFFDF6', ol(0.6)); }
+          break;
+        case 'drop':
+          out += circle(e, earY, 2.4, GOLD, ol(0.8)) + line([[e, earY + 2], [e, earY + 10]], { sw: 1.2, stroke: GOLD, double: false, amp: 0.1 });
+          out += shape([[e, earY + 10], [e + 4.8, earY + 18], [e, earY + 24], [e - 4.8, earY + 18]], { fill: gem, sw: 1.3, amp: 0.2, double: false });
+          break;
+        case 'tassel':
+          out += circle(e, earY, 3, GOLD, ol(0.9));
+          for (var k = -2; k <= 2; k++) out += line([[e, earY + 5], [e + k * 2, earY + 19]], { sw: 1.6, stroke: accent, double: false, amp: 0.2 });
+          out += shape(rrect(e - 3.5, earY + 3, 7, 4, 1.5, 2), { fill: GOLD, sw: 1, amp: 0.1, double: false });
+          break;
+      }
+    });
+
+    out += '</g>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + W + '" width="' + W + '" height="' + W +
+      '" data-seed="' + seed + '">' + out + '</svg>';
+  }
+
+  // ======================================================================
+  // makePack: n faces, no two alike. Every face gets a unique eyes+brows+mouth
+  // combination (720 possible), and every other trait is spread evenly.
+  function makePack(count, o) {
+    o = o || {};
+    var R = mulberry32(o.packSeed != null ? o.packSeed : 2026);
+    var cats = Object.keys(STYLES);
+    var used = {}; cats.forEach(function (c) { used[c] = STYLES[c].map(function () { return 0; }); });
+    var skinUse = SKIN_TONES.map(function () { return 0; });
+    var combos = {}, sigs = {}, pack = [];
+    function order(arr) {
+      return arr.map(function (u, i) { return [u + R() * 0.9, i]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (p) { return p[1]; });
+    }
+    for (var n = 0; n < count; n++) {
+      var t = {}, tries = 0, sig;
+      var skin = o.tones && o.tones[n] != null ? o.tones[n] : order(skinUse)[0];
+      do {
+        var eo = order(used.eyes), bo = order(used.brows), mo = order(used.mouth), found = null;
+        outer: for (var a = 0; a < eo.length; a++) for (var b = 0; b < bo.length; b++) for (var m = 0; m < mo.length; m++) {
+          var key = eo[a] + '.' + bo[b] + '.' + mo[m];
+          if (!combos[key]) { found = [eo[a], bo[b], mo[m], key]; break outer; }
+        }
+        if (!found) found = [eo[0], bo[0], mo[0], null];
+        t = { eyes: found[0], brows: found[1], mouth: found[2] };
+        cats.forEach(function (c) { if (t[c] == null) t[c] = order(used[c])[0]; });
+        if (STYLES.eyes[t.eyes] === 'shades' && STYLES.extra[t.extra] === 'shadesup') t.extra = STYLES.extra.indexOf('mole');
+        sig = cats.map(function (c) { return t[c]; }).join('.') + '|' + skin;
+        tries++;
+      } while (sigs[sig] && tries < 50);
+      if (found[3]) combos[found[3]] = 1;
+      sigs[sig] = 1;
+      cats.forEach(function (c) { used[c][t[c]]++; });
+      skinUse[skin]++;
+      var traits = {};
+      cats.forEach(function (c) { traits[c] = STYLES[c][t[c]]; });
+      pack.push({ id: n + 1, seed: Math.floor(R() * 4294967295), skin: skin, traits: traits });
+    }
+    return pack;
+  }
+
+  return { generate: generate, makePack: makePack, STYLES: STYLES, SKIN_TONES: SKIN_TONES };
+});
+
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.25.6/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useRef, useEffect, useState, useMemo } = React;
+
+const PACK=HeroineFaces.makePack(420,{packSeed:2026});
+const faceCache={};
+function faceSvg(n,hex){
+  const k=n+hex; if(faceCache[k]) return faceCache[k];
+  const p=PACK[n%PACK.length];
+  const svg=HeroineFaces.generate({seed:p.seed,traits:p.traits,skin:hex,doodles:false,background:'none'})
+    .replace(/viewBox="0 0 220 220" width="220" height="220"/,'viewBox="10 32 200 160" preserveAspectRatio="xMidYMid meet"');
+  return faceCache[k]=svg;
+}
+function Face({n,hex,straight}){ const h=faceSvg(n,hex); return <div style={{width:'100%',height:'100%'}} dangerouslySetInnerHTML={{__html:straight?h.replace(/rotate\([^)]*\)/g,'rotate(0)'):h}}/>; }
+const HEXMAP={'f1abb6':'#F1ABB6','d87d8f':'#D87D8F','833a4b':'#833A4B','b2576b':'#B2576B'};
+/* ---- Story 1 pills: positions as % of the 1765x868 Figma frame (outer 7 + inner 7 from Frame 41) ---- */
+const W=1765,H=868;
+const raw=[
+  [118,396,'d87d8f'],[659,0,'833a4b'],[1557,35,'833a4b'],[1720,263,'f1abb6'],[195,35,'f1abb6'],[0,142,'f1abb6'],[1016,52,'f1abb6'],
+  [229+546,177+61,'f1abb6'],[229+317,177+0,'f1abb6'],[229+67,177+26,'f1abb6'],[229+298,177+201,'f1abb6'],
+  [229+927,177+69,'833a4b'],[229+1173,177+212,'b2576b'],[229+1255,177+26,'b2576b'],[229+758,177+229,'f1abb6'],
+];
+const more=[];
+more.forEach(([x,y,c])=>raw.push([x/100*W,y/100*H,c]));
+[13,12,9,7,5].forEach(i=>raw.splice(i,1));
+const PILLS=raw.filter(([x,y])=>!(x/W*100>19&&x/W*100<79&&y/H*100>28&&y/H*100<64)).map(([x,y,c],i)=>({x:x/W*100,y:y/H*100,c:'#'+c,
+  d:6+((i*37)%50)/10, dl:-((i*53)%70)/10, dx:(i%2?1:-1)*(8+(i*7)%14), dy:-(14+(i*11)%22), dy2:10+(i*5)%16}));
+
+function Story1(){
+  const go=()=>window.scrollTo({top:window.innerHeight*0.95,behavior:'smooth'});
+  return (
+    <section className="s1">
+      <div className="stage1">
+      {PILLS.map((p,i)=>(
+        <div key={i} className="pill"
+          style={{left:p.x+'%',top:p.y+'%','--d':p.d+'s','--dl':p.dl+'s','--dx':p.dx+'px','--dy':p.dy+'px','--dy2':p.dy2+'px'}}><Face n={i*7+3} hex={p.c.toUpperCase()}/></div>
+      ))}
+      <h1 className="title" data-t="The Melanin Market">The Melanin Market</h1>
+      <p className="sub">The skintone timeline of women<br/>in Indian movie market.</p>
+      <div className="by"><i/>By Rethanyaa<i/></div>
+      </div>
+      <button className="cue" onClick={go} aria-label="Scroll down">
+        <span className="mouse"/><span>Scroll</span><span className="chev"/>
+      </button>
+    </section>
+  );
+}
+
+/* ---- Story 2 / 2a colour maps (read straight from Figma; '*' = thin grey outline; '.' = text hole) ---- */
+const A=`f1abb6 50242e* f1abb6 c6697c f1abb6 925261 f1abb6 f1abb6 e1808f 50242e* 50242e* f1abb6 6c434c f1abb6
+50242e* f1abb6 c6697c 925261 925261 f1abb6 833a4b 925261 f1abb6 f1abb6 6c434c f1abb6 f1abb6 a42035
+f1abb6 c6697c 925261 6c434c f1abb6 c6697c f1abb6 925261 50242e* 925261 f1abb6 6c434c 833a4b f1abb6
+833a4b f1abb6 e1808f 833a4b 50242e* f1abb6 833a4b f1abb6 50242e* f1abb6 833a4b f1abb6 f1abb6 a42035
+f1abb6 6c434c f1abb6 f1abb6 e1808f f1abb6 50242e* 50242e* f1abb6 e1808f ce4e62 f1abb6 6c434c d87d8f
+c6697c e1808f 6c434c f1abb6 ce4e62 f1abb6 ce4e62 f1abb6 f1abb6 f9d7dc f9d7dc f1abb6 f1abb6 50242e*
+f1abb6 833a4b . . . . . . . . . . d87d8f ce4e62
+ce4e62 f1abb6 . . . . . . . . . . e1808f 925261
+c6697c 50242e* . . . . . . . . . . f1abb6 e1808f
+e1808f 6c434c f1abb6 6c434c f1abb6 e1808f ce4e62 f1abb6 f1abb6 f9d7dc d87d8f f1abb6 f1abb6 d87d8f
+f9d7dc 833a4b f1abb6 6c434c f1abb6 ce4e62 f1abb6 6c434c 6c434c e1808f e1808f a42035 50242e* e1808f
+c6697c f1abb6 f1abb6 833a4b e1808f f1abb6 833a4b 50242e* f1abb6 f1abb6 d87d8f f1abb6 f1abb6 50242e*
+f1abb6 ce4e62 f1abb6 ce4e62 f1abb6 f9d7dc 50242e* f1abb6 d87d8f ce4e62 f1abb6 e1808f f1abb6 a42035
+d87d8f d87d8f 50242e* 6c434c d87d8f e1808f f1abb6 e1808f f1abb6 ce4e62 50242e* f1abb6 833a4b f1abb6
+f1abb6 50242e* f1abb6 f1abb6 d87d8f c6697c e1808f c6697c f1abb6 f1abb6 50242e* e1808f f1abb6 50242e*`;
+const B=`f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 efc8ce f1abb6 f1abb6 f1abb6
+f1abb6 f1abb6 efc8ce f1abb6 f1abb6 f1abb6 efc8ce f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 efc8ce efc8ce
+efc8ce f1abb6 efc8ce f1abb6 f1abb6 efc8ce f1abb6 f1abb6 f1abb6 f1abb6 efc8ce f1abb6 efc8ce f1abb6
+f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 efc8ce f1abb6 efc8ce f1abb6 f1abb6 efc8ce f1abb6 efc8ce
+f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 efc8ce f1abb6 efc8ce f1abb6 efc8ce f1abb6
+efc8ce f1abb6 efc8ce f1abb6 efc8ce f1abb6 efc8ce f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6
+f1abb6 f1abb6 . . . . . . . . . . f1abb6 efc8ce
+f1abb6 f1abb6 . . . . . . . . . . f1abb6 f1abb6
+f1abb6 f1abb6 . . . . . . . . . . f1abb6 efc8ce
+f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 efc8ce f1abb6 f1abb6
+f1abb6 efc8ce f1abb6 efc8ce f1abb6 f1abb6 f1abb6 efc8ce f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6
+f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 efc8ce efc8ce f1abb6 f1abb6 efc8ce f1abb6 f1abb6 efc8ce f1abb6
+f1abb6 f1abb6 efc8ce f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 f1abb6
+efc8ce f1abb6 f1abb6 efc8ce f1abb6 f1abb6 f1abb6 f1abb6 f1abb6 efc8ce efc8ce f1abb6 efc8ce efc8ce
+f1abb6 f1abb6 efc8ce f1abb6 efc8ce f1abb6 efc8ce f1abb6 f1abb6 f1abb6 f1abb6 efc8ce f1abb6 f1abb6`;
+const COLX=[0,53,105,157,209,261,313,365,417,468,520,572,624,676];
+const ROWY=[0,45,90,135,180,225,269,314,359,409,454,498,543,588,633];
+const parse=s=>s.split('\n').map(r=>r.trim().split(/\s+/));
+const GA=parse(A), GB=parse(B);
+const CELLS=[];
+GA.forEach((row,r)=>row.forEach((tok,c)=>{
+  if(tok==='.') return;
+  const line=tok.endsWith('*');
+  CELLS.push({r,c,x:COLX[c],y:ROWY[r],a:'#'+tok.replace('*',''),b:'#'+GB[r][c].replace('*',''),line});
+}));
+/* flip order: ripples outward from the text, so it reads as one-by-one but with intent
+   (row-major sweep with a slight diagonal lean) */
+CELLS.forEach(k=>{k.order=k.r*14+k.c+k.c*0.0});
+const ORDER=[...CELLS].sort((p,q)=>p.order-q.order).map((k,i)=>{k.i=i;return k;});
+const N=CELLS.length;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+
+function Story2(){
+  const sec=useRef(null), stage=useRef(null), cells=useRef([]), t1=useRef(null), t2=useRef(null), hint=useRef(null);
+  useEffect(()=>{
+    let raf=0;
+    const fit=()=>{ const s=Math.min(window.innerWidth*1.1/1920, window.innerHeight*0.8/664); stage.current.style.transform=`scale(${s})`; };
+    const update=()=>{
+      raf=0;
+      const r=sec.current.getBoundingClientRect();
+      const total=r.height-window.innerHeight;
+      const p=clamp(-r.top/total);
+      const st=sec.current.firstChild.style;
+      if(r.top>0){st.position='absolute';st.top='0';}
+      else if(r.bottom<window.innerHeight){st.position='absolute';st.top=(r.height-window.innerHeight)+'px';}
+      else {st.position='fixed';st.top='0';}
+      const HOLD=0.16, END=0.92, WIN=0.07;               // hold first story, flip through the middle, rest on 2a
+      const span=(END-HOLD-WIN);
+      for(let i=0;i<N;i++){
+        const st=HOLD+span*(i/(N-1));
+        const f=ease(clamp((p-st)/WIN));
+        const el=cells.current[i]; if(!el) continue;
+        el.style.transform=`rotateX(${f*180}deg)`;
+      }
+      const mid=HOLD+span*0.5+WIN/2;                      // text swaps when roughly half the cells have flipped
+      const k=clamp((p-(mid-0.05))/0.10);
+      t1.current.style.opacity=1-k; t1.current.style.transform=`translateY(${-k*10}px)`;
+      t2.current.style.opacity=k;   t2.current.style.transform=`translateY(${(1-k)*10}px)`;
+      hint.current.style.opacity = p<0.04?1:0;
+    };
+    const onScroll=()=>{ if(!raf) raf=requestAnimationFrame(update); };
+    fit(); update();
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',()=>{fit();update();});
+    return()=>{window.removeEventListener('scroll',onScroll); cancelAnimationFrame(raf);};
+  },[]);
+  return (
+    <section className="s2" ref={sec}>
+      <div className="sticky">
+        <div className="scale" ref={stage}>
+          {ORDER.map(k=>(
+            <div key={k.r+'-'+k.c} className="cell" style={{left:k.x,top:k.y}}>
+              <div className="in" ref={el=>cells.current[k.i]=el}>
+                <div className="face"><Face n={k.i*2} hex={k.a.toUpperCase()}/></div>
+                <div className="face back"><Face n={k.i*2+1} hex={k.b.toUpperCase()}/></div>
+              </div>
+            </div>
+          ))}
+          <div className="txt">
+            <span ref={t1}>India is a land of a <b>billion shades</b>, a kaleidoscope of melanin forged by thousands of years of history and a tropical sun.</span>
+            <span ref={t2} style={{opacity:0}}>But walk into a <b>cinema hall</b>, and that kaleidoscope vanishes in screens.</span>
+          </div>
+        </div>
+        <div className="hint" ref={hint}>keep scrolling</div>
+      </div>
+    </section>
+  );
+}
+
+
+const SHADES=['#FBC3CB','#F1ABB6','#E693A2','#D87D8F','#C6697C','#B2576B','#9C475A','#833A4B','#692F3C','#50242E'];
+function useZoom(){
+  const [z,setZ]=useState(1);
+  useEffect(()=>{const f=()=>setZ(Math.max(.62,Math.min(1.4,window.innerWidth*1.3/1920)));f();window.addEventListener('resize',f);return()=>window.removeEventListener('resize',f);},[]);
+  return z;
+}
+function Reveal({children,className=''}){
+  const ref=useRef(null); const [on,setOn]=useState(false);
+  useEffect(()=>{const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){setOn(true);io.disconnect();}},{threshold:.12});io.observe(ref.current);return()=>io.disconnect();},[]);
+  return <div ref={ref} className={'reveal '+(on?'in ':'')+className}>{children}</div>;
+}
+function Wrap({instant,children}){ return instant? <div>{children}</div> : <Reveal>{children}</Reveal>; }
+function Quiz({intro,q,children,answer,seed,onPick,instant}){
+  const z=useZoom();
+  const [pick,setPick]=useState(null);
+  return (
+    <section className="qs"><Wrap instant={instant}>
+      <div className="qframe" style={{zoom:z}}>
+        {intro}
+        <div className="qn">{q}</div>
+        <div className={'qt'+(q==='Q2'?'':'')}>{children}</div>
+        <div className="swrow">
+          {SHADES.map((c,i)=>(
+            <button key={i} className={'sw'+(pick!==null?' locked':'')+(pick===i+1?' picked':'')+(answer===i+1?' ans':'')}
+              onClick={()=>{ if(pick===null){ setPick(i+1); onPick&&onPick(i+1); } }} aria-label={'Shade '+(i+1)}>
+              <span className="chip"><Face n={seed+i*3} hex={c}/></span>
+              <span className="num">{i+1}</span>
+            </button>
+          ))}
+        </div>
+        <div className={'ans-box'+(pick!==null?' show':'')}>
+          <div className="a">{pick===null?'':(pick===answer?'Hurray! You’ve guessed it right 🎉':Math.abs(pick-answer)<=2?'Close enough, but it’s shade '+answer:'Its shade '+answer)}</div>
+          <div className="chip"><Face n={seed+77} hex={SHADES[answer-1]}/></div>
+        </div>
+      </div>
+    </Wrap></section>
+  );
+}
+function Story3({onPick}){
+  return <Quiz onPick={onPick} seed={301} q="Q1" answer={6}
+    intro={<div className="intro"><b>Lets play</b> something before getting into the story</div>}>
+    <strong>Guess Priyanka Chopra’ Skintone in “Quantico”</strong> (hollywood) movie.
+  </Quiz>;
+}
+function Story4({onPick}){
+  return <Quiz instant onPick={onPick} seed={401} q="Q2" answer={7}>
+    <strong>Guess Tabu’s Skintone in “Life of Pi”</strong> (hollywood) movie.
+  </Quiz>;
+}
+
+const S6=`<svg width="100%" height="auto" style="display:block" viewBox="0 0 1920 2062" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M521.712 588.308C518.276 586.068 516.382 578.762 518.511 575.963L535.668 553.396C539.055 548.94 544.483 549.077 549.891 553.756L554.319 557.587C558.095 560.854 559.925 568.65 557.683 571.983C555.038 575.914 552.505 579.769 550.412 583.995C545.898 593.105 538.245 599.091 529.25 593.224L521.712 588.308Z" fill="#260125"/>
+<text transform="translate(1055.05 1125.45) rotate(0.160344)" fill="#F7CEF6" style="white-space: pre" xml:space="preserve" font-family="Darker Grotesque" font-size="27.81" font-weight="600" letter-spacing="0em"><tspan x="7.19098" y="27.1234">&#x201c;Different movie industry datasets in </tspan><tspan x="11.0746" y="60.1234">India have been collected ,analyzed </tspan><tspan x="136.695" y="93.1234">and sorted&#x201d;</tspan></text>
+<path d="M590.703 738.382C587.099 736.705 583.949 731.034 584.858 727.86L597.994 681.98C599.857 675.476 606.011 673.945 613.5 678.121L633.317 689.174C637.456 691.483 640.89 697.736 639.891 701.36C636.554 713.469 631.654 723.052 629.601 734.464C627.673 745.182 620.558 752.277 609.329 747.051L590.703 738.382Z" fill="#260125"/>
+<path d="M611.511 655.325C608.042 653.383 605.325 647.493 606.468 644.395L622.992 599.624C625.335 593.277 631.586 592.209 638.742 596.934L657.679 609.435C661.635 612.046 664.592 618.538 663.325 622.077C659.093 633.903 653.492 643.094 650.593 654.32C647.87 664.865 640.246 671.409 629.438 665.359L611.511 655.325Z" fill="#260125"/>
+<path d="M1176.48 1632.53C1182.72 1632.53 1188.92 1633.91 1194.59 1636.47C1464.77 1758.75 1725.11 1769.94 1753.94 2023.56C1754.58 2029.2 1750.05 2034.43 1744.26 2034.43H216.998C206.129 2034.43 195.425 2028.92 201.999 2020.43C235.011 1977.82 346.705 1861.31 361.347 1643.1C361.742 1637.22 366.699 1632.53 372.709 1632.53H1176.48Z" fill="#260125"/>
+<path d="M749.136 1280.86C770.728 1280.86 790.82 1292.81 802.773 1311.37C881.442 1433.53 973.061 1517.22 1067.79 1578.95C1077.58 1585.33 1073.29 1601.52 1061.71 1601.53H375.676C369.39 1601.53 364.319 1596.23 364.317 1589.74C364.293 1529.25 359.329 1461.56 347.643 1385.92C343.868 1361.48 341.257 1336.92 339.71 1312.29C338.63 1295.1 352.094 1280.86 368.792 1280.86H749.136Z" fill="#260125"/>
+<path d="M560.526 908.762C567.984 908.762 574.322 914.162 575.731 921.485C578.238 934.512 581.304 947.667 584.972 960.946C608.287 1045.34 707.395 1158.5 738.386 1224.04C746.404 1241 736.183 1246.91 717.176 1246.91H351.668C336.242 1246.91 331.26 1227.94 332.581 1212.82C341.267 1113.39 366.319 1013.79 400.24 918.795C402.394 912.763 408.123 908.762 414.528 908.762H560.526Z" fill="#260125"/>
+<path d="M742.291 319.177C746.208 314.295 753.046 318.362 750.63 324.103C697.831 449.554 551.145 635.181 568.088 864.089C568.758 873.137 561.716 881.045 552.643 881.045H436.57C425.854 881.045 418.491 870.276 422.497 860.337C526.365 602.669 686.959 388.156 742.291 319.177Z" fill="#260125"/>
+<circle cx="974.841" cy="462.529" r="284.521" fill="#260125"/>
+<path d="M974.841 0C1227.07 0 1431.53 205.121 1431.53 458.151C1431.53 711.182 1227.07 916.304 974.841 916.304C722.617 916.304 518.148 711.182 518.148 458.151C518.149 205.121 722.617 0.000165548 974.841 0ZM871.647 617.281C804.807 617.003 750.395 670.963 750.117 737.804C749.839 804.644 803.799 859.055 870.64 859.333C937.48 859.611 991.891 805.651 992.169 738.811C992.447 671.97 938.488 617.56 871.647 617.281ZM1144.69 596.491C1077.85 596.213 1023.44 650.173 1023.16 717.014C1022.89 783.854 1076.84 838.265 1143.69 838.543C1210.53 838.821 1264.94 784.861 1265.21 718.021C1265.49 651.18 1211.53 596.77 1144.69 596.491ZM690.078 430.17C623.237 429.892 568.826 483.852 568.548 550.692C568.27 617.533 622.23 671.943 689.07 672.222C755.911 672.5 810.322 618.54 810.601 551.699C810.879 484.858 756.919 430.448 690.078 430.17ZM1291.61 371.956C1224.77 371.678 1170.36 425.638 1170.08 492.479C1169.8 559.319 1223.76 613.73 1290.6 614.008C1357.44 614.286 1411.85 560.326 1412.13 493.485C1412.41 426.645 1358.45 372.234 1291.61 371.956ZM706.711 166.825C639.87 166.547 585.459 220.507 585.181 287.348C584.903 354.188 638.862 408.599 705.703 408.877C772.544 409.155 826.954 355.195 827.232 288.354C827.51 221.514 773.552 167.104 706.711 166.825ZM1198.75 112.771C1131.91 112.493 1077.49 166.453 1077.22 233.294C1076.94 300.135 1130.9 354.545 1197.74 354.823C1264.58 355.101 1318.99 301.142 1319.27 234.301C1319.55 167.46 1265.59 113.05 1198.75 112.771ZM929.214 18.0137C862.373 17.7355 807.962 71.6953 807.684 138.536C807.406 205.377 861.365 259.787 928.206 260.065C995.047 260.344 1049.46 206.384 1049.74 139.543C1050.01 72.7023 996.054 18.292 929.214 18.0137Z" fill="#552F54"/>
+<circle cx="976.269" cy="423.106" r="20.3143" fill="#3D1D3C"/>
+<circle cx="961.679" cy="484.387" r="20.3143" fill="#3D1D3C"/>
+<circle cx="1022.96" cy="472.715" r="20.3143" fill="#3D1D3C"/>
+<path d="M586.411 822.616C582.535 821.713 578.302 817.032 578.438 813.797L580.451 765.855C580.735 759.096 586.358 756.163 594.618 758.466L616.475 764.559C621.041 765.832 625.844 771.102 625.727 774.861C625.334 787.52 622.847 798.504 623.476 810.383C624.064 821.478 618.268 830.034 605.654 827.097L586.411 822.616Z" fill="#260125"/>
+<path d="M384.336 796.845C381.445 794.303 380.054 788.1 381.719 785.177L409.282 736.779C412.415 731.278 417.812 730.525 423.299 734.823L441.454 749.044C445.167 751.953 447.11 759.877 445.054 763.707C437.612 777.573 429.77 792.767 423.952 808.596C420.311 818.503 412.327 821.458 404.15 814.268L384.336 796.845Z" fill="#260125"/>
+<path d="M429.101 723.686C425.714 720.952 423.7 715.62 425.176 713.299L440.587 689.064C443.156 685.023 448.178 684.428 454.031 687.471L472.651 697.154C475.547 698.66 477.788 703.38 476.567 705.44C472.32 712.606 466.346 722.339 462.915 731.797C460.349 738.874 451.491 741.765 443.019 734.924L429.101 723.686Z" fill="#260125"/>
+<path d="M456.525 676.086C455.533 675.518 454.837 673.686 455.329 672.937L472.743 646.418C475.258 642.588 479.65 641.83 484.684 644.357L497.937 651.01C500.657 652.375 502.739 657.322 501.501 659.558C497.827 666.197 493.812 672.377 491.512 679.6C489.191 686.891 483.744 691.658 476.347 687.426L456.525 676.086Z" fill="#260125"/>
+<path d="M490.123 634.409C487.498 632.739 485.698 628.108 486.892 626.099L502.603 599.658C505.206 595.279 510.188 594.583 515.878 597.802L522.414 601.499C526.802 603.981 530.001 611.541 527.968 614.881C524.209 621.057 519.822 627.238 517.106 634.084C514.28 641.211 507.855 645.693 499.863 640.607L490.123 634.409Z" fill="#260125"/>
+<path d="M638.212 588.783C634.887 586.604 632.585 580.54 633.941 577.529L653.537 534.015C656.315 527.846 662.626 527.216 669.436 532.426L687.458 546.213C691.222 549.093 693.721 555.774 692.212 559.217C687.168 570.72 680.942 579.5 677.269 590.497C673.82 600.827 665.759 606.826 655.398 600.039L638.212 588.783Z" fill="#260125"/>
+<path d="M670.194 521.797C666.877 519.606 664.598 513.532 665.966 510.527L685.734 467.09C688.536 460.933 694.849 460.327 701.639 465.563L719.606 479.422C723.359 482.316 725.832 489.007 724.309 492.444C719.22 503.928 712.959 512.683 709.244 523.666C705.754 533.981 697.669 539.949 687.335 533.121L670.194 521.797Z" fill="#260125"/>
+<text transform="translate(1003.52 187.113) rotate(0.160344)" fill="#F7CEF6" style="white-space: pre" xml:space="preserve" font-family="Darker Grotesque" font-size="30.8805" font-weight="600" letter-spacing="0em"><tspan x="128.658" y="72.0881">(malayalam)</tspan></text>
+<text transform="translate(1003.52 187.113) rotate(0.160344)" fill="#F6F65F" style="white-space: pre" xml:space="preserve" font-family="Darker Grotesque" font-size="30.8805" font-weight="600" letter-spacing="0em"><tspan x="136.197" y="31.8936">Mollywood</tspan></text>
+<text transform="translate(1097.73 447.684) rotate(0.160344)" fill="#F7CEF6" style="white-space: pre" xml:space="preserve" font-family="Darker Grotesque" font-size="30.8805" font-weight="600" letter-spacing="0em"><tspan x="159.357" y="72.0881">(Hindi)</tspan></text>
+<text transform="translate(1097.73 447.684) rotate(0.160344)" fill="#F6F65F" style="white-space: pre" xml:space="preserve" font-family="Darker Grotesque" font-size="30.8805" font-weight="600" letter-spacing="0em"><tspan x="138.821" y="31.8936">Bollywood</tspan></text>
+<text transform="translate(945.266 672.219) rotate(0.160344)" fill="#F7CEF6" style="white-space: pre" xml:space="preserve" font-family="Darker Grotesque" font-size="30.8805" font-weight="600" letter-spacing="0em"><tspan x="151.984" y="72.0881">(Telugu)</tspan></text>
+<text transform="translate(945.266 672.219) rotate(0.160344)" fill="#F6F65F" style="white-space: pre" xml:space="preserve" font-family="Darker Grotesque" font-size="30.8805" font-weight="600" letter-spacing="0em"><tspan x="141.399" y="31.8936">Tollywood</tspan></text>
+<text transform="translate(821.914 696.211) rotate(0.160344)" fill="#F6F65F" style="white-space: pre" xml:space="preserve" font-family="Darker Grotesque" font-size="30.8805" font-weight="600" letter-spacing="0em"><tspan x="0.335503" y="31.8936">Marathi</tspan><tspan x="1.07434" y="72.0881">Cinema</tspan></text>
+<text transform="translate(640.227 512) rotate(0.160344)" fill="#F6F65F" style="white-space: pre" xml:space="preserve" font-family="Darker Grotesque" font-size="30.8805" font-weight="600" letter-spacing="0em"><tspan x="1.31077" y="31.8936">Bengali</tspan><tspan x="0.0743446" y="72.0881">Cinema</tspan></text>
+<text transform="translate(731.859 92.8633) rotate(0.160344)" fill="#F7CEF6" style="white-space: pre" xml:space="preserve" font-family="Darker Grotesque" font-size="30.8805" font-weight="600" letter-spacing="0em"><tspan x="158.965" y="72.0881">(Tamil)</tspan></text>
+<text transform="translate(731.859 92.8633) rotate(0.160344)" fill="#F6F65F" style="white-space: pre" xml:space="preserve" font-family="Darker Grotesque" font-size="30.8805" font-weight="600" letter-spacing="0em"><tspan x="138.7" y="31.8936">Kollywood</tspan></text>
+<text transform="translate(504.551 241.166) rotate(0.160344)" fill="#F7CEF6" style="white-space: pre" xml:space="preserve" font-family="Darker Grotesque" font-size="30.8805" font-weight="600" letter-spacing="0em"><tspan x="137.871" y="72.5039">(Kannada)</tspan></text>
+<text transform="translate(504.551 241.166) rotate(0.160344)" fill="#F6F65F" style="white-space: pre" xml:space="preserve" font-family="Darker Grotesque" font-size="30.8805" font-weight="600" letter-spacing="0em"><tspan x="127.376" y="32.0322">Sandalwood</tspan></text>
+<path d="M1824.59 2041.6C1808.35 2041.6 1790.96 2032.01 1789.8 2022.52C1784.92 1982.37 1777.73 1957.02 1755.21 1915.73C1751.86 1909.59 1755.03 1904.18 1763.37 1902.19L1813.72 1890.16C1826.76 1887.05 1846.38 1893.39 1852.79 1903.01C1886.89 1954.17 1889.55 1980.29 1907.05 2028.9C1909.67 2036.16 1902.8 2041.61 1890.75 2041.6L1824.59 2041.6Z" fill="#260125"/>
+<path d="M1750.71 1870.98C1743.2 1873.73 1730.4 1871.54 1725.71 1866.75C1699.31 1839.82 1677.03 1822.85 1640.65 1799.23C1633.43 1794.55 1632.46 1788.83 1638.37 1784.94L1686.99 1753C1691.5 1750.03 1702.4 1751.09 1706.75 1754.93L1802.54 1839.31C1808.54 1844.6 1806.84 1850.4 1798.38 1853.5L1750.71 1870.98Z" fill="#260125"/>
+<path d="M1602.36 1754.79C1592.69 1759.85 1575.36 1760.22 1563.92 1755.61L1432.81 1702.85C1421.97 1698.49 1420.33 1691.21 1429.08 1686.26L1469.85 1663.2C1479.65 1657.66 1498.31 1657.31 1509.92 1662.46L1637.28 1718.92C1647.54 1723.47 1648.46 1730.68 1639.39 1735.43L1602.36 1754.79Z" fill="#260125"/>
+<rect width="144.731" height="90.3234" rx="20.9289" transform="matrix(-0.934695 -0.355451 0.890987 -0.454029 1352.73 1683.06)" fill="#260125"/>
+<path d="M1200.16 1605.22C1189.92 1610.21 1170.52 1609.03 1159.27 1602.73L1059.15 1546.68C1048.97 1540.98 1049.66 1533.37 1060.68 1529.73L1107.58 1514.22C1118.15 1510.72 1134.45 1512.14 1144.68 1517.43L1241.71 1567.66C1251.54 1572.74 1252.51 1579.74 1243.98 1583.89L1200.16 1605.22Z" fill="#260125"/>
+<path d="M1028.96 1508.18C1018.09 1511.44 1000.96 1507.14 991.719 1498.83L916.663 1431.35C907.081 1422.74 910.188 1413.65 923.284 1411.99L983.392 1404.36C994.259 1402.98 1008.36 1407.26 1016.43 1414.38L1083.7 1473.78C1092.24 1481.32 1091.18 1489.51 1081.29 1492.48L1028.96 1508.18Z" fill="#260125"/>
+<path d="M890.643 1379.71C879.224 1381.05 863.039 1373.98 855.436 1364.32L801.78 1296.2C794.448 1286.89 798.043 1278.88 809.754 1278.44L869.147 1276.2C880.103 1275.79 894.331 1282.17 901.762 1290.84L956.064 1354.17C963.798 1363.18 961.404 1371.42 950.681 1372.67L890.643 1379.71Z" fill="#260125"/>
+<path d="M792.957 1243.95C780.471 1243.95 764.847 1235.73 758.988 1226.07L724.921 1169.93C719.827 1161.54 723.927 1154.92 734.476 1154.5L782.028 1152.63C793.853 1152.17 809.298 1159.61 816.083 1169.04L857.806 1227.05C864.49 1236.35 860.152 1243.95 848.165 1243.95L792.957 1243.95Z" fill="#260125"/>
+<path d="M720.252 1128.44C708.12 1128.9 692.291 1121.07 685.807 1111.41L649.861 1057.84C643.985 1049.08 647.966 1041.98 658.972 1041.58L706.414 1039.87C711.844 1039.67 718.904 1043.01 722.194 1047.32L769.555 1109.46C776.562 1118.65 772.879 1126.46 761.328 1126.89L720.252 1128.44Z" fill="#260125"/>
+<path d="M260.273 1116.57C250.745 1113.98 242.537 1094.61 245.93 1082.74L264.529 1017.62C266.624 1010.28 271.863 1007.64 277.898 1010.87L322.483 1034.76C327.379 1037.38 331.153 1046.75 329.92 1053.22L317.317 1119.35C315.891 1126.82 311.549 1130.56 306.032 1129.05L260.273 1116.57Z" fill="#260125"/>
+<path d="M242.502 1239.93C237.948 1239.23 233.008 1231.1 233.332 1224.84L237.264 1148.75C237.708 1140.15 242.235 1135.67 248.679 1137.44L301.856 1152.07C307.006 1153.49 312.217 1162.41 311.951 1169.35L309.375 1236.76C309.061 1244.95 305.093 1249.61 299.19 1248.69L242.502 1239.93Z" fill="#260125"/>
+<path d="M239.379 1387.23C234.224 1386 228.473 1378.63 228.473 1373.24L228.473 1277.25C228.473 1270.04 232.833 1266.34 239.65 1267.75L296.998 1279.61C302.744 1280.8 309.392 1288.86 309.891 1295.24L317.475 1392.19C318.126 1400.52 313.463 1404.9 305.874 1403.09L239.379 1387.23Z" fill="#260125"/>
+<path d="M234.926 1535.49C229.529 1534.34 223.453 1526.34 223.881 1520.94L231.531 1424.45C232.039 1418.04 236.331 1414.91 242.732 1416.26L310.428 1430.6C316.221 1431.82 322.886 1439.98 323.296 1446.35L329.491 1542.53C330.006 1550.53 325.541 1554.78 318.263 1553.23L234.926 1535.49Z" fill="#260125"/>
+<path d="M221.75 1667.22C216.074 1666.31 209.478 1657.45 210.458 1652.04L223.464 1580.28C224.433 1574.93 228.392 1572.37 234.065 1573.41L317.679 1588.75C323.718 1589.86 330.764 1598.67 330.764 1605.11L330.764 1673.24C330.764 1680.18 326.721 1683.9 320.287 1682.88L221.75 1667.22Z" fill="#260125"/>
+<path d="M192.892 1784.38C186.987 1783.9 179.742 1774.12 181.281 1768.7L201.864 1696.25C203.19 1691.58 207.087 1689.48 212.439 1690.55L311.094 1710.22C317.299 1711.46 324.391 1720.63 323.901 1726.87C321.67 1755.25 317.501 1771.02 307.947 1789.15C306.441 1792.01 303.581 1793.35 299.906 1793.05L192.892 1784.38Z" fill="#260125"/>
+<path d="M129.411 1909.01C123.031 1908.78 115.134 1897.41 117.923 1892.47L158.801 1820.03C160.388 1817.21 163.276 1815.87 167.002 1816.21L268.719 1825.45C274.951 1826.02 282.511 1835.48 281.179 1841.42C274.398 1871.66 253.391 1895.43 243.415 1909.44C241.792 1911.72 239.274 1912.94 236.042 1912.82L129.411 1909.01Z" fill="#260125"/>
+<path d="M43.7577 2034.5C37.2931 2034.5 29.2862 2022.85 32.6783 2018.31C56.026 1987.05 72.3804 1980.61 90.4078 1943.13C91.8804 1940.07 94.6948 1938.44 98.454 1938.62L209.01 1943.77C215.081 1944.05 221.348 1953.16 218.355 1957.47C208.202 1972.07 190.828 1995.6 178.333 2018.56C172.9 2028.54 163.712 2034.5 151.21 2034.5L43.7577 2034.5Z" fill="#260125"/>
+<path d="M639.285 1018.64C630.428 1019.04 619.098 1012.63 615.902 1005.41L589.016 944.673C586.532 939.06 589.937 934.915 597.033 934.915L636.561 934.915C645.36 934.915 656.059 941.193 659.044 948.142C668.049 969.106 674.366 984.339 688.241 1003.2C693.268 1010.03 691.058 1016.28 682.743 1016.66L639.285 1018.64Z" fill="#260125"/>
+<path d="M289.71 988.263C281.745 983.443 276.88 967.919 280.814 959.874L309.868 900.46C312.154 895.784 316.798 895.342 321.321 899.371L356.38 930.593C362.296 935.861 365.954 946.861 363.899 954.142C357.511 976.774 350.163 985.281 342.712 1009.39C341.032 1014.83 336.895 1016.82 332.27 1014.02L289.71 988.263Z" fill="#260125"/>
+<path d="M589.177 913.397C586.412 913.066 582.982 909.712 582.706 907.069L576.264 845.335C575.49 837.916 580.29 833.963 588.305 835.421L610.916 839.532C615.563 840.377 620.994 845.978 621.664 850.384C624.352 868.069 631.818 887.41 640.139 905.68C643.833 913.791 641.11 919.606 633.678 918.718L589.177 913.397Z" fill="#260125"/>
+<path d="M332.717 875.15C330.892 873.189 330.37 868.673 331.702 866.365L362.14 813.642C365.603 807.644 370.878 806.348 375.846 810.275L403.163 831.864C406.588 834.571 407.86 842.879 405.626 847.306C396.928 864.542 387.627 888.239 379.957 908.712C377.308 915.782 372.004 917.368 367.389 912.41L332.717 875.15Z" fill="#260125"/>
+</svg>`;
+function Words({t,y}){ return <>{t.split(' ').map((w,i)=><span key={i} className={'w'+(y?' y':'')}>{w}</span>)}</>; }
+function Story5(){
+  const z=useZoom();
+  const sec=useRef(null), pin=useRef(null), a=useRef(null), b=useRef(null), q=useRef(null);
+  useEffect(()=>{
+    let raf=0; const words=[...q.current.querySelectorAll('.w')], tw=[...a.current.querySelectorAll('.w')], bw=[...b.current.querySelectorAll('.w')];
+    const rev=(arr,rp)=>arr.forEach((w,i)=>{const t=clamp(rp*(arr.length+2)-i); w.style.opacity=t; w.style.transform=`translateY(${(1-t)*16}px)`;});
+    const upd=()=>{
+      raf=0;
+      const r=sec.current.getBoundingClientRect(), total=r.height-window.innerHeight;
+      const p=clamp(-r.top/total), st=pin.current.style;
+      if(r.top>0){st.position='absolute';st.top='0';}
+      else if(r.bottom<window.innerHeight){st.position='absolute';st.top=(r.height-window.innerHeight)+'px';}
+      else {st.position='fixed';st.top='0';}
+      rev(tw,clamp((p-.02)/.17)); rev(bw,clamp((p-.2)/.1));
+      const o=ease(clamp((p-.36)/.2));
+      a.current.style.opacity=1-o; a.current.style.transform=`translateY(${-o*50}px)`; a.current.style.filter=`blur(${o*8}px)`;
+      b.current.style.opacity=1-o; b.current.style.transform=`translateY(${o*50}px)`; b.current.style.filter=`blur(${o*8}px)`;
+      const rp=clamp((p-.6)/.32);
+      words.forEach((w,i)=>{const t=clamp(rp*(words.length+2)-i); w.style.opacity=t; w.style.transform=`translateY(${(1-t)*16}px)`;});
+    };
+    const on=()=>{ if(!raf) raf=requestAnimationFrame(upd); };
+    upd(); window.addEventListener('scroll',on,{passive:true}); window.addEventListener('resize',on);
+    return()=>{window.removeEventListener('scroll',on);window.removeEventListener('resize',on);cancelAnimationFrame(raf);};
+  },[]);
+  const Q=['“But','in','recent','times','there','is','some','shift','in','the','perspective','of','the','Movie','directors”'];
+  return (
+    <section className="s5" ref={sec}>
+      <div className="pin" ref={pin}>
+        <div className="f5" style={{zoom:z}}>
+          <div className="top" ref={a}><Words t="While Non-indian Movies or series would have a better Actor that looks girl next door and as Indians we always have promoted and marketed Fair skin almost not just in movies everywhere...."/></div>
+          <div className="bot" ref={b}><Words t="Colorism" y/><Words t="isn’t just a movie problem, it’s a"/><Words t="“mental health”" y/><Words t="problem."/></div>
+          <div className="q5" ref={q}>{Q.map((w,i)=><span key={i} className={'w'+(w==='shift'?' y':'')}>{w}</span>)}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+function Story6(){
+  return (<Reveal className="slow"><div className="s6" dangerouslySetInnerHTML={{__html:S6}}/></Reveal>);
+}
+const IND=["Bollywood (Hindi)", "Mollywood (Malayalam)", "Kollywood (Tamil)", "Sandalwood (Kannada)", "Tollywood (Telugu)", "Marathi Cinema", "Bengali Cinema"];
+const DATA=[[0,"Hum Aapke Hain Koun..!","Madhuri Dixit",2,"1990-1995"],[0,"Dilwale Dulhania Le Jayenge","Kajol",4,"1990-1995"],[0,"Karan Arjun","Kajol",5,"1990-1995"],[0,"Baazigar","Kajol",3,"1990-1995"],[0,"Dil","Madhuri Dixit",1,"1990-1995"],[0,"Rangeela","Urmila Matondkar",6,"1990-1995"],[0,"Raja","Madhuri Dixit",1,"1990-1995"],[0,"Mohra","Raveena tandon",3,"1990-1995"],[0,"Darr","Juhi chawla",1,"1990-1995"],[0,"Raja Hindustani","Karisma Kapoor",3,"1995-2000"],[0,"Border","Pooja Bhatt",1,"1995-2000"],[0,"Dil To Pagal Hai","Madhuri Dixit",3,"1995-2000"],[0,"Kuch Kuch Hota Hai","Kajol",2,"1995-2000"],[0,"Pyaar Kiya To Darna Kya","Kajol",4,"1995-2000"],[0,"Hum Saath-Saath Hain","Tabu",2,"1995-2000"],[0,"Sarfarosh","Sonali Bendre",4,"1995-2000"],[0,"Kaho Naa... Pyaar Hai","Ameesha patel",3,"1995-2000"],[0,"Lagaan","Gracy Singh",4,"2000-2005"],[0,"Dil Chahta Hai","Preity Zinta",3,"2000-2005"],[0,"Devdas","Aishwarya Rai",4,"2000-2005"],[0,"Kabhi Khushi Kabhie Gham","Kareena",2,"2000-2005"],[0,"Kal Ho Naa Ho","Preity Zinta",1,"2000-2005"],[0,"Munna Bhai M.B.B.S.","Gracy Singh",3,"2000-2005"],[0,"Veer-Zaara","Preity Zinta",2,"2000-2005"],[0,"Black","Preity Zinta",1,"2000-2005"],[0,"3 Idiots","Kareena kapoor",1,"2005-2010"],[0,"Rang De Basanti","Soha Ali Khan",4,"2005-2010"],[0,"Dhoom 2","Aishwarya Rai",4,"2005-2010"],[0,"Lage Raho Munna Bhai","Vidya balan",3,"2005-2010"],[0,"Jab We Met","Kareena kapoor",2,"2005-2010"],[0,"Ghajini","Asin",2,"2005-2010"],[0,"Dabangg","Sonakshi sinha",3,"2005-2010"],[0,"wanted","Ayesha Takia",4,"2005-2010"],[0,"Bajrangi Bhaijaan","Harshani Malhotra",1,"2010-2015"],[0,"PK","Anushka sharma",2,"2010-2015"],[0,"Yeh Jawaani Hai Deewani","Deepika Padukone",3,"2010-2015"],[0,"Zindagi Na Milegi Dobara","Katrina kaif",2,"2010-2015"],[0,"Queen","Kangana Ranaut",3,"2010-2015"],[0,"Dhoom 3","Katrina kaif",1,"2010-2015"],[0,"Bajirao Mastani","Deepika Padukone",4,"2010-2015"],[0,"Barfi","Priyanka chopra",3,"2010-2015"],[0,"Dangal","saniya malhotra",3,"2015-2020"],[0,"Sultan","Anushka sharma",2,"2015-2020"],[0,"Sanju","Sonam kapoor",2,"2015-2020"],[0,"Tiger Zinda Hai","Katrina kaif",2,"2015-2020"],[0,"War","Vaani kapoor",3,"2015-2020"],[0,"Padmaavat","Deepika Padukone",2,"2015-2020"],[0,"Gully Boy","Alia bhatt",6,"2015-2020"],[0,"Andhadhun","Tabu",6,"2015-2020"],[0,"Dhurandhar","Sarah arjun",4,"2020-2025"],[0,"Chhaava","Rashmika Mandanna",3,"2020-2025"],[0,"Stree 2: Sarkate Ka Aatank","Shradha",5,"2020-2025"],[0,"Pathaan","Deepika Padukone",5,"2020-2025"],[0,"Jawan","Nayanthara",5,"2020-2025"],[0,"Saiyaara","Aneet Padda",3,"2020-2025"],[0,"Animal","Rashmika Mandanna",4,"2020-2025"],[0,"Shershaah","Kaira",2,"2020-2025"],[1,"The King","Vani viswanath",3,"1990-1995"],[1,"Manichitrathazhu","Shobana",3,"1990-1995"],[1,"Sphadikam","Urvashi",4,"1990-1995"],[1,"Devaasuram","Revathi",3,"1990-1995"],[1,"Commissioner","Shobana",1,"1990-1995"],[1,"Thenmavin Kombathu","Shobana",4,"1990-1995"],[1,"Godfather","Kanaka",4,"1990-1995"],[1,"Kilukkam","Revathi",2,"1990-1995"],[1,"Narasimham","Aishwarya baskaran",3,"1995-2000"],[1,"Aaraam Thampuran","Manju warrier",4,"1995-2000"],[1,"Chandralekha","Pooja bhatra",1,"1995-2000"],[1,"Harikrishnans","Juhi chawla",1,"1995-2000"],[1,"Summer in Bethlehem","Manju warrier",3,"1995-2000"],[1,"Hitler","shobana",2,"1995-2000"],[1,"Punjabi House","Mohini",2,"1995-2000"],[1,"Pathram","Manju warrier",5,"1995-2000"],[1,"Rajamanikyam","Padmapriya",4,"2000-2005"],[1,"Ravanaprabhu","Vasundra das",4,"2000-2005"],[1,"Sethurama Iyer CBI","Navya nair",6,"2000-2005"],[1,"Meesa Madhavan","Kavya madhavan",6,"2000-2005"],[1,"Balettan","Devayani",4,"2000-2005"],[1,"Udayananu Tharam","Meena",2,"2000-2005"],[1,"Chronic Bachelor","Ramba",5,"2000-2005"],[1,"Chanthupottu","Gopika",5,"2000-2005"],[1,"Twenty:20","Nayanthara",3,"2005-2010"],[1,"Kerala Varma Pazhassi Raja","Kaniha",4,"2005-2010"],[1,"Classmates","Kavya",6,"2005-2010"],[1,"Annan Thambi","Gopika",3,"2005-2010"],[1,"Pokkiri Raja","Shreya Saran",3,"2005-2010"],[1,"Mayavi","Gopika",5,"2005-2010"],[1,"Chocolate","Roma asrani",3,"2005-2010"],[1,"Rasathanthram","Meera jasmine",5,"2005-2010"],[1,"Premam","Sai Pallavi",4,"2010-2015"],[1,"Drishyam","Meena",3,"2010-2015"],[1,"Ennu Ninte Moideen","Parvathy",6,"2010-2015"],[1,"Two Countries","Mamta mohandas",6,"2010-2015"],[1,"Bangalore Days","Nazriya",4,"2010-2015"],[1,"Charlie","Parvathy",5,"2010-2015"],[1,"Oru Vadakkan Selfie","Manjima mohan",6,"2010-2015"],[1,"Christian Brothers","Kaniha",4,"2010-2015"],[1,"Pulimurugan","Kamalinee Mukherjee",3,"2015-2020"],[1,"Lucifer","Manju warrior",6,"2015-2020"],[1,"Kayamkulam Kochunni","Priya Anand",5,"2015-2020"],[1,"Oppam","Anusree",6,"2015-2020"],[1,"Odiyan","Manju warrior",5,"2015-2020"],[1,"Njan Prakashan","Aparna das",4,"2015-2020"],[1,"Madhura Raja","Mahima Nambiar",5,"2015-2020"],[1,"Abrahaminte Santhathikal","Tarushi",6,"2015-2020"],[1,"Lokah: Chapter 1 - Chandra","Kalyani",8,"2020-2025"],[1,"L2: Empuraan","Manju Warrier",7,"2020-2025"],[1,"Thudarum","Shobana",5,"2020-2025"],[1,"2018: Everyone is a Hero","Tanvi",6,"2020-2025"],[1,"Aadujeevitham - The Goat Life","Amala Paul",8,"2020-2025"],[1,"Kalamkaval","Rajisha",6,"2020-2025"],[1,"The great indian kitchen","Riya",7,"2020-2025"],[1,"Premalu","Mamitha Baiju",5,"2020-2025"],[2,"Chinna Thambi","Kushbu",4,"1990-1995"],[2,"Kaadhalan","Nagma",3,"1990-1995"],[2,"Thevar Magan","Gouthami",3,"1990-1995"],[2,"Baashha","Nagma",2,"1990-1995"],[2,"Muthu","Meena",2,"1990-1995"],[2,"Gentleman","Madhu",2,"1990-1995"],[2,"Thalapathi","Shobana",2,"1990-1995"],[2,"Annamalai","Kushbu",1,"1990-1995"],[2,"Padaiyappa","Ramyakrishnan",3,"1995-2000"],[2,"Jeans","Aishwarya Rai",2,"1995-2000"],[2,"Indian","Manisha Koirala",3,"1995-2000"],[2,"Mudhalvan","Manisha Koirala",3,"1995-2000"],[2,"Kadhalukku Mariyadhai","Shalini",3,"1995-2000"],[2,"Avvai Shanmugi","Meena",3,"1995-2000"],[2,"Arunachalam","Soumya",3,"1995-2000"],[2,"Vaanathaippola","Meena",4,"1995-2000"],[2,"Chandramukhi","Nayanthra",3,"2000-2005"],[2,"Anniyan","Sana",2,"2000-2005"],[2,"Ghajini","Asin",2,"2000-2005"],[2,"Ghilli","Trisha",2,"2000-2005"],[2,"Thirupaachi","Trisha",4,"2000-2005"],[2,"Vasool Raja MBBS","Sneha",5,"2000-2005"],[2,"Saamy","Trisha",4,"2000-2005"],[2,"Kaakha Kaakha","Jyothika",1,"2000-2005"],[2,"Enthiran","Aishwarya Rai",1,"2005-2010"],[2,"Shivaji","Shriya saran",2,"2005-2010"],[2,"Dasavathaaram","Asin",5,"2005-2010"],[2,"Ayan","Tamannah",2,"2005-2010"],[2,"Singam","Anushka shetty",2,"2005-2010"],[2,"pokkiri","Asin",4,"2005-2010"],[2,"Vettaiyaadu Vilaiyaadu","Jyothika",4,"2005-2010"],[2,"Vaaranam Aayiram","Sameera reddy",5,"2005-2010"],[2,"I","Amy jackson",2,"2010-2015"],[2,"Thuppakki","Kajal Aggarwal",5,"2010-2015"],[2,"Lingaa","Anushka shetty",4,"2010-2015"],[2,"Vishwaroopam","Pooja kumar",1,"2010-2015"],[2,"7aum Arivu","Shruthi hasan",4,"2010-2015"],[2,"Kanchana","Raii lakshmi",3,"2010-2015"],[2,"Vedalam","Lakshmi menon",5,"2010-2015"],[2,"Nanban","Iliyana",2,"2010-2015"],[2,"2.o","Amy jackson",2,"2015-2020"],[2,"Bigil","Amritha",6,"2015-2020"],[2,"kabali","Radhika apte",5,"2015-2020"],[2,"Sarkar","Keerthy suresh",5,"2015-2020"],[2,"mersal","Nithya menon",5,"2015-2020"],[2,"petta","Trisha",5,"2015-2020"],[2,"darbar","Nayanthara",4,"2015-2020"],[2,"vadachennai","Aishwarya rajesh",6,"2015-2020"],[2,"Bison","Anupama",7,"2020-2025"],[2,"sarpatta Parambarai","Dhushara",7,"2020-2025"],[2,"coolie","Shruthi",5,"2020-2025"],[2,"ponniyin selvan","Trisha",6,"2020-2025"],[2,"goat","Sneha",6,"2020-2025"],[2,"Lover","Sri Gouri priya",7,"2020-2025"],[2,"amaran","Sai pallavi",5,"2020-2025"],[2,"Varisu","Rashmika mandanna",3,"2020-2025"],[3,"Jeevana Chaitra","Madhavi",4,"1990-1995"],[3,"Odahuttidavaru","Madhavi",4,"1990-1995"],[3,"Om","Prema",3,"1990-1995"],[3,"Muthina Haara","Suhasini",3,"1990-1995"],[3,"Akasmika","Madhavi",2,"1990-1995"],[3,"Rani Maharani","Malashri",2,"1990-1995"],[3,"Ramachaari","Malashri",1,"1990-1995"],[3,"Aasegobba Meesegobba","Sudharani Urmila",1,"1990-1995"],[3,"Yajamana","Prema",3,"1995-2000"],[3,"Janumada Jodi","Shilpa",5,"1995-2000"],[3,"A: Film by Upendra","Chandini",3,"1995-2000"],[3,"Preethse","Sonali Bendre",3,"1995-2000"],[3,"Shabdavedhi","Jaya Prada",3,"1995-2000"],[3,"Habba","Jaya Prada",1,"1995-2000"],[3,"Circle Inspector","Malashree",3,"1995-2000"],[3,"Veerappa Nayaka","Shruti",5,"1995-2000"],[3,"Jogi","Jennifer Kotwal",5,"2000-2005"],[3,"Aapthamitra","Soundarya",1,"2000-2005"],[3,"Raktha Kanneeru","Ramya Krishnan",5,"2000-2005"],[3,"Akash","Ramya",4,"2000-2005"],[3,"Appu","Rakshita",4,"2000-2005"],[3,"Kutumba","Natanya Singh",4,"2000-2005"],[3,"Ayya","Rakshita",3,"2000-2005"],[3,"Thavarige Baa Thangi","Radhika Kumaraswamy",4,"2000-2005"],[3,"Mungaru Male","Pooja Gandhi",2,"2005-2010"],[3,"Aptharakshaka","Vimala Raman",4,"2005-2010"],[3,"Duniya","Rashmi",4,"2005-2010"],[3,"Buddivanta","Upendra",5,"2005-2010"],[3,"Gaja","Navya Nair",2,"2005-2010"],[3,"Jackie","Bhavana",5,"2005-2010"],[3,"Galipata","Daisy Bopanna",5,"2005-2010"],[3,"Raaj the Showman","Nisha Kothari",4,"2005-2010"],[3,"RangiTaranga","Radhika Chetan",4,"2010-2015"],[3,"Uppi 2","Kristina Akheeva",3,"2010-2015"],[3,"Krantiveera Sangolli Rayanna","Nikita Thukral",4,"2010-2015"],[3,"Masterpiece","Shanvi Srivastava",4,"2010-2015"],[3,"Mr. Airavata","Urvashi Rautela",2,"2010-2015"],[3,"Ranna","Rachita Ram",3,"2010-2015"],[3,"Bulbul","Rachita Ram",5,"2010-2015"],[3,"Maanikya","Ranya Rao",4,"2010-2015"],[3,"K.G.F: Chapter 1","Srinidhi Shetty",6,"2015-2020"],[3,"Kurukshetra","Sneha",4,"2015-2020"],[3,"Pailwaan","Aakanksha Singh",5,"2015-2020"],[3,"Yajamana","Rashmika Mandanna",3,"2015-2020"],[3,"The Villain","Amy Jackson",5,"2015-2020"],[3,"Raajakumara","Priya Anand",4,"2015-2020"],[3,"Mr. and Mrs. Ramachari","Radhika Pandit",4,"2015-2020"],[3,"Kirik Party","Rashmika Mandanna",5,"2015-2020"],[3,"K.G.F: Chapter 2","Srinidhi Shetty",6,"2020-2025"],[3,"Kantara: Chapter 1","Rukmini Vasanth",4,"2020-2025"],[3,"Kantara","Sapthami Gowda",7,"2020-2025"],[3,"Vikrant Rona","Neetha Ashok",5,"2020-2025"],[3,"James","Priya Anand",5,"2020-2025"],[3,"Su From So","Sandhya Arakere",7,"2020-2025"],[3,"777 Charlie","Sangeetha Sringeri",5,"2020-2025"],[3,"Roberrt","Asha Bhat",6,"2020-2025"],[4,"Aditya 369","Mohini",5,"1990-1995"],[4,"Kshana Kshanam","Sridevi",5,"1990-1995"],[4,"Kondaveeti Donga","Vijayashanti",4,"1990-1995"],[4,"Money","Renuka",4,"1990-1995"],[4,"Jagadeka Veerudu Athiloka Sundari","Sridevi",3,"1990-1995"],[4,"Gaayam","Revathi",3,"1990-1995"],[4,"Bhairava Dweepam","Roja",2,"1990-1995"],[4,"Gharana Mogudu","Nagma",1,"1990-1995"],[4,"Ninne Pelladata","Tabu",2,"1995-2000"],[4,"Suryavamsam","Meena",3,"1995-2000"],[4,"Preminchukundam Raa","Anjala Zaveri",3,"1995-2000"],[4,"Tholi Prema","Keerthi Reddy",1,"1995-2000"],[4,"Choodalani Vundi","Soundarya",4,"1995-2000"],[4,"Samarasimha Reddy","Simran",4,"1995-2000"],[4,"Raja","Soundarya",3,"1995-2000"],[4,"Kalisundam Raa","Simran",1,"1995-2000"],[4,"Nuvvu Naaku Nachav","Aarthi Agarwal",2,"2000-2005"],[4,"Kushi","Bhumika Chawla",2,"2000-2005"],[4,"Indra","Sonali Bendre",5,"2000-2005"],[4,"Manmadhudu","Sonali Bendre",1,"2000-2005"],[4,"Okkadu","Bhumika Chawla",4,"2000-2005"],[4,"Tagore","Shriya Saran",4,"2000-2005"],[4,"Arya","Anuradha Mehta",3,"2000-2005"],[4,"Anand","Kamalinee Mukherjee",5,"2000-2005"],[4,"Pokiri","Ileana D'Cruz",5,"2005-2010"],[4,"Happy Days","Tamannaah",3,"2005-2010"],[4,"Desamuduru","Hansika Motwani",3,"2005-2010"],[4,"Gamyam","Kamalinee Mukherjee",3,"2005-2010"],[4,"Jalsa","Ileana D'Cruz",6,"2005-2010"],[4,"Arundhati","Anushka Shetty",7,"2005-2010"],[4,"Magadheera","Kajal Aggarwal",4,"2005-2010"],[4,"Kick","Ileana D'Cruz",5,"2005-2010"],[4,"Dookudu","Samantha",3,"2010-2015"],[4,"Eega","Samantha",4,"2010-2015"],[4,"Julayi","Ileana D'Cruz",5,"2010-2015"],[4,"Attarintiki Daredi","Samantha",1,"2010-2015"],[4,"Mirchi","Anushka Shetty",5,"2010-2015"],[4,"Manam","Samantha",4,"2010-2015"],[4,"1 Nenokkadine","Kriti Sanon",6,"2010-2015"],[4,"Srimanthudu","Shruti Haasan",3,"2010-2015"],[4,"Kshanam","Adah Sharma",5,"2015-2020"],[4,"Sathamanam Bhavati","Anupama Parameswaran",4,"2015-2020"],[4,"Arjun Reddy","Shalini Pandey",5,"2015-2020"],[4,"Baahubali 2: The Conclusion","Anushka Shetty",5,"2015-2020"],[4,"Rangasthalam","Samantha",6,"2015-2020"],[4,"Mahanati","Keerthy Suresh",2,"2015-2020"],[4,"Jersey","Shraddha Srinath",6,"2015-2020"],[4,"Agent Sai Srinivasa Athreya","Shruti Sharma",6,"2015-2020"],[4,"Pushpa: The Rise","Rashmika Mandanna",6,"2020-2025"],[4,"RRR","Alia Bhatt",4,"2020-2025"],[4,"Karthikeya 2","Anupama Parameswaran",2,"2020-2025"],[4,"Sita Ramam","Mrunal Thakur",7,"2020-2025"],[4,"Major","Saiee Manjrekar",5,"2020-2025"],[4,"Dasara","Keerthy Suresh",8,"2020-2025"],[4,"Hi Nanna","Mrunal Thakur",6,"2020-2025"],[4,"Salaar","Shruti Haasan",8,"2020-2025"],[5,"Maherchi Sadi","Alka Kubal",5,"1990-1995"],[5,"Ek Hota Vidushak","Varsha Usgaonkar",3,"1990-1995"],[5,"Lapandav","Varsha Usgaonkar",2,"1990-1995"],[5,"Ashi Hi Banwa Banwi","Supriya Pilgaonkar",3,"1990-1995"],[5,"Dhum Dhadaka","Nivedhita Joshi",3,"1990-1995"],[5,"Navri Mile Navryala","Supriya Pilgaonkar",5,"1990-1995"],[5,"Thartharat","Priya Arun",4,"1990-1995"],[5,"Zapatlela","Kishori Ambiye",5,"1990-1995"],[5,"Bangarwadi","Adhishree Atre",5,"1995-2000"],[5,"Doghi","Sonali Kulkarni",3,"1995-2000"],[5,"Bindhaast","Sharvari Jamenis",4,"1995-2000"],[5,"Tu Tithe Mee","Suhas Joshi",3,"1995-2000"],[5,"Aai","Neena Kulkarni",5,"1995-2000"],[5,"Sarkarnama","Ashwini Bhave",4,"1995-2000"],[5,"Ratra Aarambh","Surekha",4,"1995-2000"],[5,"Gharabaher","Sonali Kulkarni",2,"1995-2000"],[5,"Saatchya Aat Gharat","Kartika Rane",3,"2000-2005"],[5,"Not Only Mrs. Raut","Aditi Deshpande",4,"2000-2005"],[5,"Devrai","Sonali Kulkarni",6,"2000-2005"],[5,"Pachadlela","Ashwini Kulkarni",4,"2000-2005"],[5,"Aga Bai Arrecha","Priyanka Yadav",4,"2000-2005"],[5,"Pak Pak Pakaak","Narayani Shastri",5,"2000-2005"],[5,"Dombivli Fast","Shilpa Tulaskar",4,"2000-2005"],[5,"Uttarayan","Neena Kulkarni",4,"2000-2005"],[5,"Harishchandrachi Factory","Vibhavari Deshpande",4,"2005-2010"],[5,"Natarang","Sonalee Kulkarni",4,"2005-2010"],[5,"Jogwa","Mukta Barve",8,"2005-2010"],[5,"Mi Shivajiraje Bhosale Boltoy","Priya Bapat",7,"2005-2010"],[5,"Tingya","Madhavi Juvekar",6,"2005-2010"],[5,"Gabhricha Paus","Sonali Kulkarni",5,"2005-2010"],[5,"Deool","Sonali Kulkarni",7,"2005-2010"],[5,"Valu","Veena Jamkar",4,"2005-2010"],[5,"Fandry","Rajeshwari Kharat",7,"2010-2015"],[5,"Balak Palak","Sai Tamhanker",6,"2010-2015"],[5,"Timepass","Ketaki Mategaonkar",6,"2010-2015"],[5,"Duniyadari","Sai Tamhankar",4,"2010-2015"],[5,"Natsamrat","Medha Manjrekar",5,"2010-2015"],[5,"Sairat","Rinku Rajguru",4,"2010-2015"],[5,"Elizabeth Ekadashi","Nandhita Dhuri",5,"2010-2015"],[5,"Lai Bhaari","Radhika Apte",4,"2010-2015"],[5,"Katyar Kaljat Ghusali","Mrunmayee Deshpande",3,"2015-2020"],[5,"Ventilator","Sulabha Arya",5,"2015-2020"],[5,"Killa","Amruta Subhash",6,"2015-2020"],[5,"Ani... Dr. Kashinath Ghanekar","Sonalee Kulkarni",5,"2015-2020"],[5,"Mulshi Pattern","Dhipthi Dohtre",5,"2015-2020"],[5,"Naal","Devika Daftardar",8,"2015-2020"],[5,"Bucket List","Madhuri Dixit",3,"2015-2020"],[5,"Dhappa","Pratiksha Atram",5,"2015-2020"],[5,"Pawankhind","Mrinal Kulkarni",4,"2020-2025"],[5,"Chandramukhi","Amruta Khanvilkar",7,"2020-2025"],[5,"Ved","Genelia Deshmukh",6,"2020-2025"],[5,"Har Har Mahadev","Amruta Khanvilkar",5,"2020-2025"],[5,"Baipan Bhari Deva","Rohini Hattangadi",4,"2020-2025"],[5,"Walvi","Anita Date",3,"2020-2025"],[5,"Zombivli","Vaidehi Parshurami",5,"2020-2025"],[5,"Subhedar","Smitha Shewale",4,"2020-2025"],[6,"Hirer Angti","Moon Moon sen",5,"1990-1995"],[6,"Tahader Katha","Anushua majumdar",5,"1990-1995"],[6,"Antareen","Dimple Kapadia",3,"1990-1995"],[6,"Unishe April","Debashree Roy",5,"1990-1995"],[6,"Agantuk","Mamata Shankar",4,"1990-1995"],[6,"Wheel Chair","Laboni Sarkar",3,"1990-1995"],[6,"Ganashatru","Mamata Shankar",4,"1990-1995"],[6,"Shwet Patharer Thala","Aparna Sen",2,"1990-1995"],[6,"Dahan","Rituparna Sengupta",5,"1995-2000"],[6,"Bariwali","Kirron Kher",5,"1995-2000"],[6,"Asukh","Debashree Roy",3,"1995-2000"],[6,"Chokher Bali","Aishwarya Rai",5,"1995-2000"],[6,"Paromitar Ek Din","Rituparna Sengupta",4,"1995-2000"],[6,"Utsab","Rituparna Sengupta",3,"1995-2000"],[6,"Shubho Mahurat","Raakhee",4,"1995-2000"],[6,"Sesh Thikana","Shesh Tikana",2,"1995-2000"],[6,"Mr. and Mrs. Iyer","Konkona Sen Sharma",6,"2000-2005"],[6,"Chokher Bali","Aishwarya Rai",3,"2000-2005"],[6,"Raincoat","Aishwarya Rai",4,"2000-2005"],[6,"Abar Aranye","Tabu",3,"2000-2005"],[6,"Shubho Mahurat","Raakhee",2,"2000-2005"],[6,"Titli","Konkona Sen Sharma",5,"2000-2005"],[6,"Herbert","Aparijita Ghosh Das",7,"2000-2005"],[6,"Swapner Din","Rimi Sen",6,"2000-2005"],[6,"Autograph","Nandana Sen",5,"2005-2010"],[6,"Dosar","Konkona Sen Sharma",6,"2005-2010"],[6,"The Bong Connection","Raima Sen",4,"2005-2010"],[6,"Chalo Let's Go","Aparita Ghosh Das",5,"2005-2010"],[6,"Antaheen","Radhika Apte",4,"2005-2010"],[6,"Madly Bangali","Anasuya Sengupta",4,"2005-2010"],[6,"Goynar Baksho","Konkona Sen Sharma",5,"2005-2010"],[6,"Houseful","Rhimjhim Gupta",4,"2005-2010"],[6,"Bhooter Bhabishyat","Swastika Mukherjee",6,"2010-2015"],[6,"Kahaani","Vidya Balan",4,"2010-2015"],[6,"Hemlock Society","Koel Mallick",5,"2010-2015"],[6,"Chotushkone","Aparna Sen",6,"2010-2015"],[6,"Apur Panchali","Parno Mittra",7,"2010-2015"],[6,"Jaatishwar","Swastika Mukherjee",4,"2010-2015"],[6,"Praktan","Rituparna Sengupta",1,"2010-2015"],[6,"Open Tee Bioscope","Surangana Bandyopadhyay",5,"2010-2015"],[6,"Posto","Mimi Chakraborty",2,"2015-2020"],[6,"Drishtikone","Rituparna Sengupta",4,"2015-2020"],[6,"Mayurakshi","Indrani Haldar",6,"2015-2020"],[6,"Haami","Gargee Roy",5,"2015-2020"],[6,"Vinci Da","Sohini Sarkar",6,"2015-2020"],[6,"Gumnaami","Tanushree Chakraborty",6,"2015-2020"],[6,"Nagarkirtan","Riddhi Sen",6,"2015-2020"],[6,"Bohurupi","Koushani Mukherjee",5,"2020-2025"],[6,"Belashuru","Swatilekha Sengupta",6,"2020-2025"],[6,"Kacher Manush","Ishaa Saha",4,"2020-2025"],[6,"Kaberi Antardhan","Churni Ganguly",5,"2020-2025"],[6,"Projapati","SwetaBattacharia",4,"2020-2025"],[6,"Ardhangini","Jaya Ahsan",5,"2020-2025"],[6,"Dawshom Awbotaar","Jaya Ahsan",7,"2020-2025"],[6,"Bagha Jatin","Sreeja Dutta",5,"2020-2025"]];
+const GCOLS=18, GROWS=22;
+const TGT=(()=>{
+  const cnt={}; const out=[]; 
+  DATA.forEach((d,i)=>{ const sh=Math.min(10,Math.max(1,d[3])); const k=cnt[sh]||0; cnt[sh]=k+1;
+    const cx=200+(sh-1)*158, c=k%4, row=Math.floor(k/4);
+    const tx=cx+(c-1.5)*35, ty=826-row*28;
+    const gx=406+(i%GCOLS)*(790/GCOLS)+(790/GCOLS)/2, gy=76+Math.floor(i/GCOLS)*(758/GROWS)+(758/GROWS)/2;
+    out.push({dx:tx-gx,dy:ty-gy,sh}); });
+  // rank = order in which pills settle (column by column, bottom row first)
+  const bySh=[...out.keys()].sort((a,b)=>out[a].sh-out[b].sh||a-b);
+  bySh.forEach((idx,r)=>out[idx].rk=r);
+  // phase 2: only Marathi (5) + Bengali (6): combined, then split into lanes (Bengali top, Marathi bottom)
+  const c2={}, c3={}; const mb=bySh.filter(i=>DATA[i][0]>=5); const NM=mb.length;
+  mb.forEach((i,r)=>{ const d=DATA[i], sh=out[i].sh; const gx=406+(i%GCOLS)*(790/GCOLS)+(790/GCOLS)/2, gy=76+Math.floor(i/GCOLS)*(758/GROWS)+(758/GROWS)/2;
+    const k=c2[sh]||0; c2[sh]=k+1; const cx=200+(sh-1)*158;
+    out[i].bx=cx+((k%4)-1.5)*35-gx; out[i].by=826-Math.floor(k/4)*28-gy;
+    const key=d[0]+'_'+sh; const k3=c3[key]||0; c3[key]=k3+1; const base=d[0]===6?560:826;
+    out[i].cx=cx+((k3%4)-1.5)*35-gx; out[i].cy=base-Math.floor(k3/4)*28-gy;
+    out[i].mb=true; out[i].r2=r/NM; });
+  return out;
+})();
+
+const CN7=(()=>{ const c={}; DATA.forEach(d=>{ const sh=Math.min(10,Math.max(1,d[3]||1)); c[sh]=(c[sh]||0)+1; }); return Object.keys(c).map(k=>({sh:+k,n:c[k],top:826-Math.floor((c[k]-1)/4)*28})); })();
+function Story7(){
+  const z=useZoomFilm();
+  const sec=useRef(null), pin=useRef(null), f=useRef(null), l7=useRef(null), note=useRef(null), note9=useRef(null), note10=useRef(null), tgl=useRef(null), lanes=useRef(null), axis=useRef(null), xls=useRef([]), cns=useRef([]), tip=useRef(null);
+  const pills=useRef([]); const [mode,setMode]=useState(null); const modeR=useRef(null); modeR.current=mode; const sm=useRef(0); const updR=useRef(null);
+  const COLS=18, ROWS=22;
+  useEffect(()=>{
+    let raf=0;
+    const N=DATA.length;
+    const upd=()=>{
+      raf=0;
+      const r=sec.current.getBoundingClientRect(), total=r.height-window.innerHeight;
+      const P=clamp(-r.top/total), st=pin.current.style;
+      if(r.top>0){st.position='absolute';st.top='0';}
+      else if(r.bottom<window.innerHeight){st.position='absolute';st.top=(r.height-window.innerHeight)+'px';}
+      else {st.position='fixed';st.top='0';}
+      const p=clamp(P/.30), q=clamp((P-.30)/.34), rr=clamp((P-.68)/.14), ss=clamp((P-.86)/.14);
+      const o=ease(clamp((p-.14)/.18));
+      l7.current.style.opacity=1-o; l7.current.style.transform=`translateY(${-o*40}px) scale(${1-o*.04})`; l7.current.style.pointerEvents=o>.9?'none':'auto';
+      for(let i=0;i<N;i++){
+        const el=pills.current[i]; if(!el) continue;
+        const t=ease(clamp((p-(.30+.36*(i/N)))/.09));
+        const g=TGT[i], m=ease(clamp((q-(.10+.5*(g.rk/N)))/.28));
+        let X=g.dx*m, Y=g.dy*m, op=t, sc=(.35+.65*t)*(1-.25*m);
+        if(rr>0){
+          if(g.mb){
+            const e1=ease(clamp((rr-.25-.4*g.r2)/.35)), e2=ease(clamp(sm.current*1.5-.5*g.r2));
+            X=g.dx+(g.bx-g.dx)*e1+(g.cx-g.bx)*e2; Y=g.dy+(g.by-g.dy)*e1+(g.cy-g.by)*e2;
+          } else { const f1=ease(clamp(rr/.4)); op=t*(1-f1); sc*=(1-.5*f1); }
+        }
+        el.style.opacity=op; el.style.visibility=op<.02&&rr>0?'hidden':'visible';
+        el.style.transform=`translate(${X}px,${Y}px) translateY(${(1-t)*22}px) scale(${sc})`;
+      }
+      const nt=ease(clamp((p-.72)/.12)), out8=ease(clamp(q/.22)), in10=ease(clamp((q-.04)/.26));
+      note.current.style.opacity=nt*(1-out8); note.current.style.transform=`translate(${(1-nt)*30}px,${-out8*760}px)`;
+      const out10=ease(clamp(rr/.3)), in9=ease(clamp((rr-.12)/.3));
+      note10.current.style.opacity=clamp(in10*2)*(1-out10); note10.current.style.transform=`translateY(${(1-in10)*760-out10*760}px)`;
+      note9.current.style.opacity=clamp(in9*2); note9.current.style.transform=`translateY(${(1-in9)*760}px)`;
+      const tgt=rr<.98?0:(modeR.current!==null?modeR.current:(ss>.04?1:0)); const df=tgt-sm.current; sm.current=Math.abs(df)<.004?tgt:sm.current+df*.07; if(sm.current!==tgt) on();
+      const tg=ease(clamp((rr-.8)/.2)); tgl.current.style.opacity=tg; tgl.current.classList.toggle('on',tgt===1); tgl.current.classList.toggle('show',tg>.9);
+      lanes.current.style.opacity=clamp((sm.current-.3)/.4);
+      const ax=ease(clamp((q-.35)/.25));
+      axis.current.style.opacity=ax; xls.current.forEach(e=>{ if(e) e.style.opacity=ax; });
+      const cn=ease(clamp((q-.85)/.15))*(1-ease(clamp(rr/.08))); cns.current.forEach(e=>{ if(e) e.style.opacity=cn; });
+      f.current.classList.toggle('live',p>.74);
+      if(p<=.74) tip.current.classList.remove('on');
+    };
+    const on=()=>{ if(!raf) raf=requestAnimationFrame(upd); };
+    updR.current=on; upd(); window.addEventListener('scroll',on,{passive:true}); window.addEventListener('resize',on);
+    return()=>{window.removeEventListener('scroll',on);window.removeEventListener('resize',on);cancelAnimationFrame(raf);};
+  },[]);
+  useEffect(()=>{ if(updR.current) updR.current(); },[mode]);
+  const show=(e)=>{
+    const t=e.target.closest('[data-i]'); const el=tip.current;
+    if(!t||!f.current.classList.contains('live')){el.classList.remove('on');return;}
+    const d=DATA[+t.dataset.i];
+    el.innerHTML=(d[2]?`<div class="nm"></div>`:`<div class="nm u"></div>`)+`<div class="r"><span>Industry</span><i class="ind"></i></div><div class="r"><span>Movie</span><i class="mv"></i></div><div class="mt"></div>`;
+    el.querySelector('.nm').textContent=d[2]||'Heroine name not added yet';
+    el.querySelector('.ind').textContent=IND[d[0]]; el.querySelector('.mv').textContent=d[1];
+    el.querySelector('.mt').textContent='Shade '+d[3]+' · '+d[4];
+    const W=window.innerWidth,H=window.innerHeight; let x=e.clientX+18,y=e.clientY+18;
+    const bw=el.offsetWidth,bh=el.offsetHeight; if(x+bw>W-8)x=e.clientX-bw-18; if(y+bh>H-8)y=e.clientY-bh-18;
+    el.style.left=x+'px'; el.style.top=y+'px'; el.classList.add('on');
+  };
+  const sw=[...Array(10)].map((_,i)=>i);
+  return (
+    <section className="s7" ref={sec}>
+      <div className="pin" ref={pin}>
+        <div className="f7" ref={f} style={{zoom:z}} onMouseMove={show} onMouseLeave={()=>tip.current.classList.remove('on')}>
+          {[...Array(16)].map((_,i)=><div key={'a'+i} className="strip" style={{left:0,top:i*123}}/>)}
+          {[...Array(16)].map((_,i)=><div key={'b'+i} className="strip" style={{right:0,top:i*123}}/>)}
+          <div className="main"/>
+          <div className="l7" ref={l7}>
+            <div className="box"/>
+            <div className="ttl">The MST Skintone</div>
+            <div className="body">To improve understanding of skin tones and improve fairness evaluation, the Monk Skin Tone (MST) Scale is used which is an alternative scale that is more inclusive than the current tech-industry standard.<br/><br/>Developed by Harvard professor, <a href="https://en.wikipedia.org/wiki/Ellis_Monk" target="_blank" rel="noopener">Dr. Ellis Monk</a>, the MST Scale provides a broader spectrum of skin tones that can be leveraged to <b>evaluate datasets</b> and Machine Learning models for better representation.</div>
+            {sw.map(i=>(<div key={i} className="sw7" style={{left:368+i*116.4}}><div className="c"><Face n={601+i*5} hex={SHADES[i]}/></div><div className="n">{i+1}</div></div>))}
+          </div>
+          <div className="grid8">
+            {DATA.map((d,i)=>(
+              <div key={i} className="pw" data-i={i} ref={el=>pills.current[i]=el}
+                style={{left:(i%COLS)*(790/COLS)+ (790/COLS-44)/2, top:Math.floor(i/COLS)*(758/ROWS)+(758/ROWS-34.5)/2}}>
+                <div className="pi"><Face n={701+i*3} hex={SHADES[Math.min(9,Math.max(0,d[3]-1))]}/></div>
+              </div>
+            ))}
+          </div>
+          <div className="axis" ref={axis}/>
+          {[...Array(10)].map((_,i)=><div key={'x'+i} className="xl" ref={e=>xls.current[i]=e} style={{left:200+i*158}}>{i+1}</div>)}
+          {CN7.map((c,k)=><div key={'cn'+c.sh} className="cn7" ref={e=>cns.current[k]=e} style={{left:200+(c.sh-1)*158,top:c.top-40}}>{c.n}</div>)}
+          <div className="tgl" ref={tgl}><span onClick={()=>setMode(1)}>Compare</span><button className="sw" aria-label="Toggle compare" onClick={()=>setMode(m=>m===1?0:1)}><i/></button><span onClick={()=>setMode(0)}>Combined</span></div>
+          <div className="lanes" ref={lanes}><div className="ln" style={{top:585}}/><div className="lb" style={{top:393}}>Bengali Cinema</div><div className="lb" style={{top:659}}>Marathi Cinema</div></div>
+          <div className="note9 n10" ref={note10}><div>Most of the industry had a pattern of marketing strategy where most of the female leads were from <b>skintone 3-5</b></div></div>
+          <div className="note9" ref={note9}><div>But it differs from industry to industry, where <b>Marathi and Bengali movies</b> have focused more on the story aspect and not in marketing the skin tone of female leads</div></div>
+          <div className="note" ref={note}><div>Well a good collection top 8 movies from range of five years in all industries were collected from <b>1990 to 2025</b></div></div>
+        </div>
+      </div>
+      <div className="tip" ref={tip}/>
+    </section>
+  );
+}
+function useZoomFilm(){
+  const [z,setZ]=useState(.7);
+  useEffect(()=>{const f=()=>{const zz=Math.min(window.innerWidth/1878, window.innerHeight/966); const H=Math.max(966,window.innerHeight/zz); const r=document.documentElement.style; r.setProperty('--fh',H+'px'); r.setProperty('--dy',((H-966)/2)+'px'); r.setProperty('--gap',(26*zz)+'px'); r.setProperty('--ex',Math.max(0,(document.documentElement.clientWidth/zz-1878)/2)+'px'); setZ(zz);};f();window.addEventListener('resize',f);return()=>window.removeEventListener('resize',f);},[]);
+  return z;
+}
+
+const ERAS=["1990-1995","1995-2000","2000-2005","2005-2010","2010-2015","2015-2020","2020-2025"];
+const SHN=["1 (lightest)","2","3","4","5","6","7","8","9","10 (deepest)"];
+function chance(ind,sh,era){
+  const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
+  const inE=DATA.filter(d=>d[0]===ind&&d[4]===era), hit=inE.filter(d=>d[3]===sh);
+  const inI=DATA.filter(d=>d[0]===ind), hitI=inI.filter(d=>d[3]===sh);
+  const inA=DATA.filter(d=>d[4]===era), hitA=inA.filter(d=>d[3]===sh);
+  return {n:hit.length,N:inE.length,p:pct(hit.length,inE.length),pi:pct(hitI.length,inI.length),pa:pct(hitA.length,inA.length),ni:hitI.length,Ni:inI.length,na:hitA.length,Na:inA.length};
+}
+const layoutFor=(v,era,me)=>{
+    const by={}; DATA.forEach((d,i)=>{ if(d[4]===era){ (by[d[3]]=by[d[3]]||[]).push({i,d}); } });
+    by[me]=by[me]||[];
+    const shs=Object.keys(by).map(Number).sort((a,b)=>a-b);
+    const cnt=sh=>by[sh].length+(sh===me?1:0), USE=1400, n=shs.length;
+    let PR=6; while(PR>3 && shs.reduce((t,sh)=>t+Math.min(PR,cnt(sh))*38,0)+40*(n-1)>USE) PR--;
+    let st=38; const sw0=shs.reduce((t,sh)=>t+Math.min(PR,cnt(sh))*38,0);
+    if(sw0+24*(n-1)>USE) st=38*(USE-24*(n-1))/sw0;
+    const wid=sh=>Math.min(PR,cnt(sh))*st;
+    const sumw=shs.reduce((t,sh)=>t+wid(sh),0), gap=n>1?Math.min(84,(USE-sumw)/(n-1)):0, total=sumw+gap*(n-1);
+    let x=120+(1638-total)/2; const pills=[], labels=[]; let you=null;
+    shs.forEach(sh=>{
+      const w=wid(sh); const list=by[sh].slice().sort((a,b)=>(b.d[0]===v.ind)-(a.d[0]===v.ind));
+      const items=list.map(o=>({o,kind:o.d[0]===v.ind?'ind':'all'}));
+      if(sh===me) items.push({kind:'you'});
+      items.forEach((it,k)=>{
+        const col=k%PR, row=Math.floor(k/PR); const px=x+col*st+(st-38)/2, py=826-row*30-15;
+        if(it.kind==='you') you={x:px,y:py};
+        pills.push({x:px,y:py,sh,kind:it.kind,n:it.o?it.o.i:900+sh});
+      });
+      labels.push({x:x+w/2-(st-38)/2,sh}); x+=w+gap;
+    });
+    return {pills,labels,you};
+  };
+function Story11({v,setV}){
+  const z=useZoomFilm();
+  const sec=useRef(null), pin=useRef(null);
+  const [P,setP]=useState(0);
+  const done=v.sh!==''&&v.ind!==''&&v.era!=='';
+  const doneR=useRef(done); doneR.current=done;
+  useEffect(()=>{
+    let raf=0;
+    const upd=()=>{ raf=0;
+      const r=sec.current.getBoundingClientRect(), total=r.height-window.innerHeight, st=pin.current.style;
+      if(r.top>0){st.position='absolute';st.top='0';}
+      else if(r.bottom<window.innerHeight){st.position='absolute';st.top=Math.max(0,r.height-window.innerHeight)+'px';}
+      else {st.position='fixed';st.top='0';}
+      const p=(doneR.current&&total>1)?clamp(-r.top/total):0;
+      setP(old=>Math.abs(old-p)<.002?old:p);
+    };
+    const on=()=>{ if(!raf) raf=requestAnimationFrame(upd); };
+    upd(); window.addEventListener('scroll',on,{passive:true}); window.addEventListener('resize',on);
+    const t=setTimeout(on,50);
+    return()=>{clearTimeout(t);window.removeEventListener('scroll',on);window.removeEventListener('resize',on);cancelAnimationFrame(raf);};
+  },[done]);
+  const set=k=>e=>setV({...v,[k]:e.target.value===''?'':+e.target.value});
+  const sel=(k,opts,ph)=>(<select value={v[k]} onChange={set(k)}><option value="">{ph}</option>{opts.map((o,i)=><option key={i} value={i}>{o}</option>)}</select>);
+  const out=ease(clamp(P/.3)), inn=ease(clamp((P-.28)/.3));
+  const era=done?ERAS[v.era]:'', me=done?v.sh+1:0;
+  const c=done?chance(v.ind,me,era):null;
+  const lay=done?layoutFor(v,era,me):null;
+  const shown=done?c.p*ease(clamp((P-.5)/.35)):0;
+  const nm=done?IND[v.ind].split(' (')[0].toLowerCase():'';
+  return (
+    <section className="s11" id="s11" ref={sec} style={{height:done?'340vh':'100vh'}}>
+      <div className="pin" ref={pin}>
+      <div className="f7 f11 f12" style={{zoom:z}}>
+        {[...Array(16)].map((_,i)=><div key={'a'+i} className="strip" style={{left:0,top:i*123}}/>)}
+        {[...Array(16)].map((_,i)=><div key={'b'+i} className="strip" style={{right:0,top:i*123}}/>)}
+        <div className="main"/>
+        <div style={{opacity:1-out,transform:`translateY(${-out*60}px)`,pointerEvents:out>.9?'none':'auto'}}>
+          <div className="q11">Before that imagine you want to play a <b>female lead role</b> ...lest look at the chances of you getting the role</div>
+          <div className="sent">I have skin tone {sel('sh',SHN,'shade')} and I'm auditioning for {sel('ind',IND,'industry')} films in {sel('era',ERAS,'years')}</div>
+          <div className="hint">{done?'scroll down for your result':'choose all three to see your chance, or keep scrolling'}</div>
+        </div>
+        {done&&<div style={{opacity:inn,transform:`translateY(${(1-inn)*80}px)`,visibility:inn<.01?'hidden':'visible'}}>
+          <div className="t12">The chances of you getting the role in {nm} is in {era}</div>
+          <div className="pct">{shown.toFixed(1).replace(/\.0$/,'')} %</div>
+          <div className="m12">{c.n} of the {c.N} leads in {nm} during {era} had skin tone {me} ({c.n} ÷ {c.N} × 100 = {c.p}%)</div>
+          {lay.pills.map((p,k)=>{ const e=ease(clamp((P-.4-.3*k/lay.pills.length)/.15)); const base=p.kind==='you'?1:p.kind==='ind'?.7:.28;
+            return (<div key={k} className={'p12'+(p.kind==='you'?' you':'')} style={{left:p.x,top:p.y,opacity:base*e,transform:`translateY(${(1-e)*14}px)`}}>
+              <div className="pi"><Face n={800+p.n} hex={SHADES[p.sh-1]}/></div>
+            </div>); })}
+          {lay.you&&<div className="you12" style={{left:lay.you.x+44,top:lay.you.y+2,opacity:ease(clamp((P-.75)/.15))}}>You</div>}
+          <div className="ax12"/>
+          {lay.labels.map(l=><div key={l.sh} className="xl12" style={{left:l.x}}>{l.sh}</div>)}
+        </div>}
+      </div>
+      </div>
+    </section>
+  );
+}
+const ERA90=["1990-1995","1995-2000"];
+const ERA00=["2000-2005","2005-2010"];
+const mk13=(ERAS_,seed)=>{ // seeded random so the floating layout is stable
+  let a=seed; const rnd=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const idx=[]; DATA.forEach((d,i)=>{ if(ERAS_.includes(d[4])) idx.push(i); });
+  const cx=sh=>290+(sh-1)*153, cnt={}, ind={}; idx.forEach(i=>{const d=DATA[i]; cnt[d[3]]=(cnt[d[3]]||0)+1; (ind[d[0]]=ind[d[0]]||[]).push(d[3]);});
+  const avg=a=>a.reduce((t,x)=>t+x,0)/a.length;
+  const grp={}, grp2={}; idx.forEach(i=>{const d=DATA[i], sh=Math.min(10,Math.max(1,d[3])); (grp[sh]=grp[sh]||[]).push(i); const k=d[0]+'_'+sh; (grp2[k]=grp2[k]||[]).push(i);});
+  const P={}, placedA=[];
+  const pack=(list,cxv,xr,yB,H,tx,ty,placed,tries,set)=>{ list.forEach(i=>{ let best=null,bs=-1;
+    for(let t=0;t<tries;t++){ const x=cxv+(rnd()*2-1)*xr, y=yB-H*Math.pow(rnd(),1.4); let m=1e9;
+      for(const q of placed){ const d=Math.hypot((x-q.x)/tx,(y-q.y)/ty); if(d<m)m=d; if(m<bs)break; }
+      if(m>=1){best={x,y};bs=m;break;} if(m>bs){bs=m;best={x,y};} }
+    placed.push(best); set(i,best); }); };
+  Object.keys(grp).forEach(sh=>{ const l=grp[sh].slice().sort((a,b)=>DATA[a][0]-DATA[b][0]||a-b); l.forEach((i,j)=>{ P[i]=P[i]||{}; P[i].x0=cx(+sh)+((j%4)-1.5)*36; P[i].y0=826-Math.floor(j/4)*29; }); });
+  Object.keys(grp2).forEach(k=>{ const l=grp2[k], sh=+k.split('_')[1]; l.forEach((i,j)=>{ P[i].cmx=cx(sh)+((j%4)-1.5)*33; P[i].cmy=82-Math.floor(j/4)*26; }); });
+  const pills=idx.map((i,k)=>{ const d=DATA[i], sh=Math.min(10,Math.max(1,d[3]));
+    return {i,sh,k,dl:rnd(),fx:0,fy:0,dur:4+rnd()*4,del:-rnd()*6,...P[i]}; });
+  const counts=Object.keys(grp).map(sh=>({sh:+sh,n:grp[sh].length,top:826-Math.floor((grp[sh].length-1)/4)*29}));
+  return {pills,counts,cx,all:avg(idx.map(i=>DATA[i][3])),laneAvg:IND.map((_,k)=>ind[k]?avg(ind[k]):null),n:idx.length};
+};
+const ERA10=["2010-2015"], ERA15=["2015-2020","2020-2025"];
+const R13s=[mk13(ERA90,13579),mk13(ERA00,24680),mk13(ERA10,35791),mk13(ERA15,46802)]; const R13=R13s[0];
+function Story13(){
+  const z=useZoomFilm(); const sec=useRef(null), pin=useRef(null), tip=useRef(null), fr=useRef(null);
+  const [P,setP]=useState(0); const [Q,setQ]=useState(0); const [RR,setRR]=useState([0,0,0]); const [ov,setOv]=useState(null);
+  const phase=RR[2]>.1?4:RR[1]>.1?3:RR[0]>.1?2:(Q>.35?1:0);
+  useEffect(()=>{ setOv(null); },[phase]);
+  const cmp=Q<.05?0:(ov!==null?ov:(phase===1?1:0));
+  useEffect(()=>{
+    let raf=0;
+    const upd=()=>{ raf=0;
+      const r=sec.current.getBoundingClientRect(), total=r.height-window.innerHeight, st=pin.current.style;
+      if(r.top>0){st.position='absolute';st.top='0';}
+      else if(r.bottom<window.innerHeight){st.position='absolute';st.top=(r.height-window.innerHeight)+'px';}
+      else {st.position='fixed';st.top='0';}
+      const u=clamp(-r.top/total), p=clamp(u/.22), qq=clamp((u-.25)/.12), rs=[clamp((u-.41)/.12),clamp((u-.57)/.12),clamp((u-.73)/.12)]; setP(o=>Math.abs(o-p)<.003?o:p); setQ(o=>Math.abs(o-qq)<.003?o:qq); setRR(o=>o.every((v,k)=>Math.abs(v-rs[k])<.003)?o:rs);
+    };
+    const on=()=>{ if(!raf) raf=requestAnimationFrame(upd); };
+    upd(); window.addEventListener('scroll',on,{passive:true}); window.addEventListener('resize',on);
+    return()=>{window.removeEventListener('scroll',on);window.removeEventListener('resize',on);cancelAnimationFrame(raf);};
+  },[]);
+  const show=(e)=>{
+    const t=e.target.closest('[data-i]'); const el=tip.current;
+    if(!t||P<.4){el.classList.remove('on');return;}
+    const d=DATA[+t.dataset.i];
+    el.innerHTML='<div class="nm"></div><div class="r"><span>Industry</span><i class="ind"></i></div><div class="r"><span>Movie</span><i class="mv"></i></div><div class="mt"></div>';
+    el.querySelector('.nm').textContent=d[2]||'Heroine name not added yet';
+    el.querySelector('.ind').textContent=IND[d[0]]; el.querySelector('.mv').textContent=d[1];
+    el.querySelector('.mt').textContent='Shade '+d[3]+' · '+d[4];
+    const W=window.innerWidth,H=window.innerHeight; let x=e.clientX+18,y=e.clientY+18;
+    const bw=el.offsetWidth,bh=el.offsetHeight; if(x+bw>W-8)x=e.clientX-bw-18; if(y+bh>H-8)y=e.clientY-bh-18;
+    el.style.left=x+'px'; el.style.top=y+'px'; el.classList.add('on');
+  };
+  const LT=k=>116+k*104;
+  const XF=[1,...RR.map(r=>ease(clamp((r-.2)/.4))),0];
+  const cur=RR[2]>.5?3:RR[1]>.5?2:RR[0]>.5?1:0, RA=R13s[cur], HI=R13s.map(r=>Math.round(r.all));
+  const LBL=["1990-2000","2000-2010","2010-2015","2015-2025"];
+  const nt=ease(clamp((P-.62)/.2)), out13=ease(clamp(Q/.3)), in14=ease(clamp((Q-.12)/.35));
+  const outN=RR.map(r=>ease(clamp(r/.3))), inN=RR.map(r=>ease(clamp((r-.12)/.35)));
+  const LANE=[0,6,5,3,4,1,2], POS=[0,5,6,3,4,2,1];
+  return (
+    <section className="s13" ref={sec}>
+      <div className="pin" ref={pin}>
+        <div className="f7 f13" ref={fr} style={{zoom:z}} onMouseMove={show} onMouseLeave={()=>tip.current.classList.remove('on')}>
+          {[...Array(16)].map((_,i)=><div key={'a'+i} className="strip" style={{left:0,top:i*123}}/>)}
+          {[...Array(16)].map((_,i)=><div key={'b'+i} className="strip" style={{right:0,top:i*123}}/>)}
+          <div className="main"/>
+          {[...Array(10)].map((_,i)=>{ const avgV=R13s.reduce((t,r,k)=>t+r.all*(XF[k]-XF[k+1]),0); const d=i+1-avgV; const al=cmp?0:.2*Math.exp(-d*d/(2*1.1*1.1));
+            return <div key={i} className="band" style={{left:R13.cx(i+1)-76.5,background:`rgba(222,96,214,${al.toFixed(3)})`}}/>; })}
+          <div className="ax13"/>
+          {[...Array(10)].map((_,i)=><div key={'x'+i} className="xl13" style={{left:R13.cx(i+1)}}>{i+1}</div>)}
+          {LANE.map((ik,k)=>(<div key={'l'+k}>
+            <div className="lane13" style={{top:LT(k)+100,opacity:cmp&&k<6?1:0}}/>
+            {RA.laneAvg[ik]!=null&&<div className="avg" style={{left:R13.cx(Math.round(RA.laneAvg[ik]))-76.5,top:LT(k),height:100,opacity:cmp?1:0}}/>}
+            <div className="lb13" style={{top:LT(k)+4,opacity:cmp?1:0}}>{IND[ik].split(' (')[0]}{RA.laneAvg[ik]!=null&&<i>avg {RA.laneAvg[ik].toFixed(1)}</i>}</div>
+          </div>))}
+          <div className={'tgl show'+(cmp?' on':'')} style={{left:156,top:58,opacity:1}}>
+            <span onClick={()=>setOv(1)}>Compare</span><button className="sw" aria-label="Toggle compare" onClick={()=>setOv(cmp?0:1)}><i/></button><span onClick={()=>setOv(0)}>Combined</span>
+          </div>
+          <div className="tl13">{LBL[cur]}</div>
+          {!cmp&&RA.counts.map(c=><div key={cur+'_'+c.sh} className={'cn13'+(cur>0?' an':'')} style={cur===0?{left:RA.cx(c.sh),top:c.top-40,opacity:ease(clamp((P-.8)/.18))}:{left:RA.cx(c.sh),top:c.top-40}}>{c.n}</div>)}
+          {R13s.map((RS,si)=>RS.pills.map(p=>{
+            const d=DATA[p.i];
+            const x=cmp?p.cmx:p.x0, y=cmp?LT(POS[d[0]])+p.cmy:p.y0;
+            const ein=si?ease(clamp((RR[si-1]-.15-.3*p.dl)/.25)):ease(clamp((P-.04-.45*p.dl)/.2));
+            const e=si<3?ein*(1-ease(clamp((RR[si]-.05-.25*p.dl)/.25))):ein;
+            const act=si===cur&&(si>0||P>.4);
+            return (<div key={p.i} className="p13" data-i={p.i} style={{left:x-16,top:y-13,opacity:e,visibility:e<.01?'hidden':'visible',transform:`translate(${si?0:(1-ein)*(p.x0>R13.cx(p.sh)?60:-60)}px,${(1-ein)*30}px)`,pointerEvents:act?'auto':'none'}}>
+              <div className="sc" style={{transform:`scale(${cmp?.85:1})`}}><div className="pi" style={{'--d':p.dur+'s','--dl':p.del+'s','--fx':p.fx+'px','--fy':p.fy+'px'}}><Face straight n={1000+p.i} hex={SHADES[p.sh-1]}/></div></div>
+            </div>);
+          }))}
+          <div className="nt13 n14" style={{opacity:clamp(in14*2)*(1-outN[0]),transform:`translateY(${(1-in14)*760-outN[0]*760}px)`,top:381}}>When compared along different industries excluding Marathi and Bengali movies every industry followed the same</div>
+          <div className="nt13 n15" style={{opacity:clamp(inN[0]*2)*(1-outN[1]),transform:`translateY(${(1-inN[0])*760-outN[1]*760}px)`}}>From 2000 to 2010<br/>the average range shifted from<b>{R13s[0].all.toFixed(1)} to {R13s[1].all.toFixed(1)}</b></div>
+          <div className="nt13 n16" style={{opacity:clamp(inN[1]*2)*(1-outN[2]),transform:`translateY(${(1-inN[1])*760-outN[2]*760}px)`}}>From 2010 to 2015 it shifted<br/>average shade from<b>{R13s[1].all.toFixed(1)} to {R13s[2].all.toFixed(1)}</b></div>
+          <div className="nt13 n16 n17" style={{opacity:clamp(inN[2]*2),transform:`translateY(${(1-inN[2])*760}px)`}}>And at last from 2015 to 2025 the average shade shifted from<b>{R13s[2].all.toFixed(1)} to {R13s[3].all.toFixed(1)}</b></div>
+          <div className="nt13" style={{opacity:nt*(1-out13),transform:`translateY(${(1-nt)*40-out13*760}px)`}}>Time played an important role in the shift.<br/>In the 90's the average shade is<b>{R13.all.toFixed(1)}</b></div>
+        </div>
+      </div>
+      <div className="tip" ref={tip}/>
+    </section>
+  );
+}
+const ERAS_ALL=["1990-1995","1995-2000","2000-2005","2005-2010","2010-2015","2015-2020","2020-2025"];
+const ST18=(()=>{
+  const q=(a,p)=>{ const t=[...a].sort((x,y)=>x-y), h=(t.length-1)*p, lo=Math.floor(h), f=h-lo; return t[lo]+(t[Math.min(lo+1,t.length-1)]-t[lo])*f; };
+  const mk=a=>a.length?{n:a.length,min:Math.min(...a),max:Math.max(...a),q1:q(a,.25),med:q(a,.5),q3:q(a,.75),avg:a.reduce((t,x)=>t+x,0)/a.length}:null;
+  return ERAS_ALL.map(era=>{ const rows=DATA.filter(d=>d[4]===era&&d[3]); const out=[0,1,2,3,4,5,6].map(k=>mk(rows.filter(d=>d[0]===k).map(d=>d[3]))); out.push(mk(rows.map(d=>d[3]))); return out; });
+})();
+const NAME18=[...IND.map(n=>n.split(' (')[0]),"All industries"];
+function Story18(){
+  const z=useZoomFilm(); const sec=useRef(null), pin=useRef(null), tip=useRef(null); const [G_,setG]=useState(0); const [ov,setOv]=useState(null);
+  useEffect(()=>{
+    let raf=0;
+    const upd=()=>{ raf=0;
+      const r=sec.current.getBoundingClientRect(), total=r.height-window.innerHeight, st=pin.current.style;
+      if(r.top>0){st.position='absolute';st.top='0';}
+      else if(r.bottom<window.innerHeight){st.position='absolute';st.top=(r.height-window.innerHeight)+'px';}
+      else {st.position='fixed';st.top='0';}
+      const g=clamp(-r.top/total); setG(o=>Math.abs(o-g)<.002?o:g);
+    };
+    const on=()=>{ if(!raf) raf=requestAnimationFrame(upd); };
+    upd(); window.addEventListener('scroll',on,{passive:true}); window.addEventListener('resize',on);
+    return()=>{window.removeEventListener('scroll',on);window.removeEventListener('resize',on);cancelAnimationFrame(raf);};
+  },[]);
+  const P=clamp(G_/.2), Q=clamp((G_-.27)/.1), u19=ease(clamp((G_-.42)/.08)), u20=ease(clamp((G_-.74)/.08));
+  const fm=(G_>.46&&G_<=.86)?1:0, mz=fm?(G_>.78?2:(G_>.6?1:0)):0, u21=ease(clamp((G_-.88)/.07));
+  const X=v=>333+(v-1)*113.2, G=pi=>167+93*pi, ORD=[6,0,2,5,1,4,3];
+  const foc=mz===1?[0]:mz===2?[1,2]:[];
+  const wts=ORD.map(k=>mz===0?1:(foc.includes(k)?(mz===1?3.4:2.9):(mz===1?1:.75)));
+  const wsum=wts.reduce((a,b)=>a+b,0); let acc=175; const FL=wts.map((w,i)=>{ const gh=w/wsum*640, o={top:acc,gh,k:ORD[i]}; acc+=gh; return o; });
+  const fy=(ri,j)=>{ const f=FL[ri], foc_=foc.includes(f.k), sp=foc_?f.gh*.4:Math.min(f.gh*.4,30); return f.top+f.gh/2+(j?.5:-.5)*sp; };
+  const show=(e)=>{
+    const t=e.target.closest('[data-k]'); const el=tip.current;
+    if(!t||P<.5){el.classList.remove('on');return;}
+    const k=+t.dataset.k, ei=+t.dataset.e, d=ST18[ei][k];
+    el.innerHTML='<div class="nm"></div><div class="r"><span>Period</span><i class="pe"></i></div><div class="r"><span>Average</span><i class="av"></i></div><div class="r"><span>Range</span><i class="rg2"></i></div><div class="mt"></div>';
+    el.querySelector('.nm').textContent=NAME18[k]; el.querySelector('.pe').textContent=ERAS_ALL[ei];
+    el.querySelector('.av').textContent='Shade '+d.avg.toFixed(1); el.querySelector('.rg2').textContent='Shade '+d.min+' to '+d.max;
+    el.querySelector('.mt').textContent=d.n+' lead roles'+(k===7?' · all industries combined':'');
+    const W=window.innerWidth,H=window.innerHeight; let x=e.clientX+18,y=e.clientY+18;
+    const bw=el.offsetWidth,bh=el.offsetHeight; if(x+bw>W-8)x=e.clientX-bw-18; if(y+bh>H-8)y=e.clientY-bh-18;
+    el.style.left=x+'px'; el.style.top=y+'px'; el.classList.add('on');
+  };
+  const auto=(Q>.25&&G_<=.86)?1:0; useEffect(()=>{setOv(null);},[auto]);
+  const cmp=fm?1:(ov!==null?ov:auto); const setCmp=v=>setOv(v);
+  const nt=ease(clamp((P-.65)/.25)), tg=ease(clamp((P-.5)/.2))*(fm?0:1);
+  return (
+    <section className="s18" ref={sec}>
+      <div className="pin" ref={pin}>
+        <div className="f7 f18" style={{zoom:z}} onMouseMove={show} onMouseLeave={()=>tip.current.classList.remove('on')}>
+          {[...Array(16)].map((_,i)=><div key={'a'+i} className="strip" style={{left:0,top:i*123}}/>)}
+          {[...Array(16)].map((_,i)=><div key={'b'+i} className="strip" style={{right:0,top:i*123}}/>)}
+          <div className="main"/>
+          {[...Array(10)].map((_,i)=><div key={'g'+i} className="gl18" style={{left:X(i+1)}}/>)}
+          <div className="ax18"/>
+          {[...Array(10)].map((_,i)=><div key={'x'+i} className="xl18" style={{left:X(i+1)}}>{i+1}</div>)}
+          <div className={'tgl show'+(cmp?' on':'')} style={{left:156,top:58,opacity:tg,pointerEvents:fm?'none':'auto'}}>
+            <span onClick={()=>setCmp(1)}>Compare</span><button className="sw" aria-label="Toggle compare" onClick={()=>setCmp(1-cmp)}><i/></button><span onClick={()=>setCmp(0)}>Combined</span>
+          </div>
+          {ORD.map((k,ri)=>{ const f=FL[ri], isF=foc.includes(k), dim=foc.length&&!isF; return (<div key={'fl'+k}>
+            <div className="fl18" style={{top:f.top+f.gh/2-14,fontSize:isF?20:13,color:isF?'#f6f65f':'#c39ac2',opacity:fm?(dim?.3:1):0}}>{NAME18[k]}</div>
+            {[0,6].map((ei,j)=>(<div key={ei} className="fp18" style={{top:fy(ri,j)-8,fontSize:isF?15:10,opacity:fm?(dim?.25:1):0}}>{ERAS_ALL[ei]}</div>))}
+          </div>);})}
+          <div className="hl21" style={{opacity:u21}}/>
+          {fm&&foc.length>0&&(<svg key={'sv'+mz} className="sv18" width="1878" height="966">{foc.map(k=>{ const ri=ORD.indexOf(k), a=ST18[0][k], b=ST18[6][k]; if(!a||!b) return null; return <line key={k} x1={X(a.avg)} y1={fy(ri,0)} x2={X(b.avg)} y2={fy(ri,1)} stroke="#f6f65f" strokeWidth="1" strokeDasharray="4 4"/>; })}</svg>)}
+          {fm&&foc.map(k=>{ const ri=ORD.indexOf(k), a=ST18[0][k], b=ST18[6][k]; if(!a||!b) return null; const sh=b.avg-a.avg; return (<div key={'sh'+mz+k} className="sh18" style={{left:X(Math.max(a.max,b.max))+70,top:(fy(ri,0)+fy(ri,1))/2-30}}><div className="n">{(sh>=0?'+':'')+sh.toFixed(1)}</div><div className="s">average shade {a.avg.toFixed(1)} &rarr; {b.avg.toFixed(1)}</div></div>); })}
+          {ST18.map((row,ei)=>{ const inF=ei===0||ei===6, j=ei===6?1:0; return (<div key={'e'+ei}>
+            <div className="pl18" style={{top:cmp?G(ei)+18:G(ei)+29,opacity:fm?0:1}}>{ERAS_ALL[ei]}</div>
+            {ORD.map((k,ri)=>(<div key={'l'+k} className="il18" style={{top:G(ei)+ri*10.6-.5,opacity:fm?0:(cmp?1:0)}}>{NAME18[k]}</div>))}
+            {ORD.map((k,ri)=>{ const d=row[k]; if(!d) return null;
+              const e=ease(clamp((P-.04-.4*(ei/7))/.22)), L=X(d.min), R=Math.max(X(d.max),X(d.min)+24), c=X(d.avg);
+              const isF=foc.includes(k), dim=foc.length&&!isF;
+              const top=fm?(inF?fy(ri,j)-5.3:G(ei)+ri*10.6-1.5):(cmp?G(ei)+ri*10.6-1.5:G(ei)+40);
+              const op=fm?(inF?(dim?.22:e):0):(cmp?e:0);
+              const ps=fm?(isF?2:(mz===0?1.35:.9)):1;
+              return (<div key={k} className="hit" data-k={k} data-e={ei} style={{left:L,width:R-L,top,height:10.6,opacity:op,'--ps':ps,pointerEvents:(fm?inF:cmp)&&P>.5?'auto':'none',transform:`scaleX(${e})`,transformOrigin:`${c-L}px 50%`}}>
+                <div className="rg" style={{left:0,right:0,height:isF?1:.5}}/><div className="pm" style={{left:c-L}}><Face straight n={1400+ei*8+k} hex={SHADES[Math.max(0,Math.min(9,Math.round(d.avg)-1))]}/></div></div>);
+            })}
+            {(()=>{ const d=row[7], e=ease(clamp((P-.04-.4*(ei/7))/.22)), L=X(d.min), R=Math.max(X(d.max),X(d.min)+24), c=X(d.avg);
+              return (<div className="hit all" data-k={7} data-e={ei} style={{left:L,width:R-L,top:G(ei)+29,height:24,opacity:cmp?0:e,pointerEvents:!cmp&&P>.5?'auto':'none',transform:`scaleX(${e})`,transformOrigin:`${c-L}px 50%`}}>
+                <div className="rg" style={{left:0,right:0}}/><div className="pm" style={{left:c-L}}><Face straight n={1400+ei*8+7} hex={SHADES[Math.max(0,Math.min(9,Math.round(d.avg)-1))]}/></div></div>); })()}
+          </div>);})}
+          <div className="nt18" style={{opacity:nt,transform:`translateY(${(1-nt)*760-u19*900}px)`}}><span>Well over time<br/>the <b>spectrum</b> did<br/>increase</span></div>
+          <div className="nt18 n19" style={{transform:`translateY(${(1-u19)*900-u20*900}px)`}}><span>Bollywood&rsquo;s <b>spectrum</b><br/>shrank instead<br/>of expanding</span></div>
+          <div className="nt18 n20" style={{transform:`translateY(${(1-u20)*900-u21*900}px)`}}><span>The maximum shift<br/>was seen in<br/>Mollywood and<br/>Kollywood</span></div>
+          <div className="nt18 n21" style={{transform:`translateY(${(1-u21)*900}px)`}}><span>But still, &ldquo;why is the spectrum not stretched till the end?&rdquo;</span></div>
+        </div>
+      </div>
+      <div className="tip" ref={tip}/>
+    </section>
+  );
+}
+function useVW(){
+  const [z,setZ]=useState(.7);
+  useEffect(()=>{const f=()=>setZ(window.innerWidth/1920);f();window.addEventListener('resize',f);return()=>window.removeEventListener('resize',f);},[]);
+  return z;
+}
+function RvWords({text,p,from}){
+  const w=text.split(' '), N=w.length;
+  return <>{w.map((x,i)=>{ const o=clamp(p*(N+5)-i); return <span key={i} style={{display:'inline-block',opacity:.14+.86*o,transform:`translateY(${(1-o)*12}px)`,color:(from!==undefined&&i>=from)?'#f6f65f':undefined,whiteSpace:'pre'}}>{x+(i<N-1?' ':'')}</span>; })}</>;
+}
+function Story22(){
+  const z=useZoomFilm(); const zv=useVW(); const ref=useRef(null); const [pr,setPr]=useState([0,0,0,0]);
+  useEffect(()=>{
+    let raf=0;
+    const upd=()=>{ raf=0; const vh=window.innerHeight; const els=ref.current.querySelectorAll('[data-rv]');
+      const n=[...els].map((e,i)=>{ const t=e.getBoundingClientRect().top; return i===3?clamp((vh-t)/(e.getBoundingClientRect().height||1)):clamp((vh*.9-t)/(vh*.42)); });
+      setPr(o=>o.every((v,i)=>Math.abs(v-n[i])<.004)?o:n); };
+    const on=()=>{ if(!raf) raf=requestAnimationFrame(upd); };
+    upd(); window.addEventListener('scroll',on,{passive:true}); window.addEventListener('resize',on);
+    return()=>{window.removeEventListener('scroll',on);window.removeEventListener('resize',on);cancelAnimationFrame(raf);};
+  },[z]);
+  const A="As we close this glance through the Indian screen, we see that the society is moving away from Correction and toward Celebration.";
+  const B="The mindset has shifted from \u2019How do we look fairer?\u2019 to \u2019How do we look truer?\u2019";
+  const bi=B.split(' ').findIndex(x=>x.startsWith('\u2019How'));
+  const sq=[0,1,2,3,4,5];
+  return (<div ref={ref}>
+    <section className="s22" style={{marginTop:'var(--gap,20px)',height:1433*z}}>
+      <div className="f22" style={{zoom:z}}>
+        <div className="m22"/>
+        {sq.map(i=><div key={'l'+i} className="q22" style={{left:0,top:i*123}}/>)}
+        {sq.map(i=><div key={'r'+i} className="q22" style={{left:1782,top:i*123}}/>)}
+        <div className="a22" data-rv="1"><RvWords text={A} p={pr[0]}/></div>
+        <div className="b22" data-rv="2"><RvWords text={B} p={pr[1]} from={bi}/></div>
+        <div className="c22" data-rv="3"><RvWords text={"Every shade deserves"} p={pr[2]}/><br/><RvWords text={"its story."} p={clamp(pr[2]*1.6-.5)}/></div>
+      </div>
+    </section>
+    <div className="d22" data-rv="4" style={{height:zv*107}}>{SHADES.map((c,i)=><i key={i} style={{background:c,transform:`translateY(${(1-ease(pr[3]))*100}%)`}}/>)}</div>
+  </div>);
+}
+function Story23(){
+  const zz=useVW();
+  return (
+    <section className="s23" style={{height:399*zz}}>
+      <div className="f23" style={{zoom:zz}}>
+        <div className="r1"><i>Data sourced from Wikipedia Posters of each Film</i></div>
+        <div className="r2"><i>This web page is made visually static in Figma and coded through Claude code</i></div>
+        <div className="r3"><i>Referred the The Pudding.com for visual references and data charts</i></div>
+        <div className="cp">&copy; 2026 Copyright Rethanyaa &mdash; All rights reserved</div>
+      </div>
+    </section>
+  );
+}
+function App(){
+  useEffect(()=>{ const h=()=>document.querySelectorAll('.tip.on').forEach(t=>t.classList.remove('on')); window.addEventListener('scroll',h,{passive:true}); return()=>window.removeEventListener('scroll',h); },[]);
+  const [v,setV]=useState({sh:'',ind:'',era:''});
+  return (<>
+    <Story1/>
+    <Story2/>
+    <Story3 onPick={()=>{}}/>
+    <Story4 onPick={()=>{}}/>
+    <Story5/><Story6/><Story7/><Story11 v={v} setV={setV}/>
+    <Story13/><Story18/><Story22/><Story23/>
+  </>);
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
